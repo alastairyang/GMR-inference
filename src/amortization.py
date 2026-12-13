@@ -235,18 +235,18 @@ def compute_conditional_std_val_latent(gmm, index, condition_val, mean_data, pca
     PCA is necessary since variance/std is not a linear operation
     We need to do the std computation in the data space, not in the latent space
 
-    Parameters:
+    Parameters
     ----------
-    gmm: GMM model object
-    index: array-like, shape (n_new_features,)
+    gmm : GMM model object
+    index : array-like, shape (n_new_features,)
         Indices of dimensions to condition on.
-    condition_val: array, shape (n_new_features, n_samples)
+    condition_val : array, shape (n_new_features, n_samples)
         Values of the features to condition on. Each column is a sample.
-    mean_data: array, shape (n_data_space_features,)
+    mean_data : array, shape (n_data_space_features,)
         Mean of the data in the original data space.
-    pca: PCA object
+    pca : PCA object
 
-    sample_size: int
+    sample_size : int
         Number of samples to draw from the conditional distribution for each condition_val sample.
     """
     Y_n_samples = condition_val.shape[1]
@@ -279,18 +279,14 @@ def compute_conditional_std_val_latent(gmm, index, condition_val, mean_data, pca
     return np.sqrt(total_var)
 
 def pushforward(md, mean, covariance, mean_p, covariance_p, i_in, i_out):
-    """    
-    Pushforward a gaussian distribution through a conditional distribution:
-    i.e.: 
-    \int p(x|y) p(z) dz
-    where p(z) ~ N(mean_mi, covariance_mi)
-          p(x|y) ~ N(mean_ma, covariance_ma)
-    
-    Theory:
-    if p(x|y) = N(y|Ay + b, cov_ma)
-       p(z)   = N(z|mu, cov_mi)
-    therefore:
-    \int p(x|y) p(z) dz = N(x| A*mu + b, cov_ma + A@cov_mi@A.T)
+    r"""
+    Pushforward a Gaussian distribution through a conditional distribution,
+    i.e. :math:`\int p(x|y) p(z) dz`, where :math:`p(z) \sim N(\mathrm{mean\_mi}, \mathrm{cov\_mi})`
+    and :math:`p(x|y) \sim N(\mathrm{mean\_ma}, \mathrm{cov\_ma})`.
+
+    Theory: if :math:`p(x|y) = N(Ay + b, \mathrm{cov\_ma})` and
+    :math:`p(z) = N(\mu, \mathrm{cov\_mi})`, then
+    :math:`\int p(x|y) p(z) dz = N(A\mu + b, \mathrm{cov\_ma} + A\,\mathrm{cov\_mi}\,A^T)`.
 
     Parameters
     ----------
@@ -303,10 +299,10 @@ def pushforward(md, mean, covariance, mean_p, covariance_p, i_in, i_out):
     covariance : array, shape (n_features, n_features)
         Covariance of MVN
 
-    mean_p: array, shape (n_features_in,)
+    mean_p : array, shape (n_features_in,)
         Mean of the MVN to be pushed
     
-    covariance_p: array, shape (n_features_in, n_features_in)
+    covariance_p : array, shape (n_features_in, n_features_in)
         Covariance of the MVN to be pushed
 
     i_out : array, shape (n_features_out,)
@@ -333,32 +329,33 @@ def pushforward(md, mean, covariance, mean_p, covariance_p, i_in, i_out):
                random_state=md.random_state)
 
 def propagate_uncertainty(mean_p, covariance_p, gmr_md, indices, X):
-    """  
+    r"""
     Propagate the observational uncertainty P(y_obs) through the learned distribution of P(x|y) marginalized from P(x,y)
     using the pushforward operation
-    i.e.: 
-    \int p(x|y) p(y_obs) dy_obs = \int p(x,y)/p(y) p(y_obs) dy_obs
-    where p(y_obs) ~ N(mean_mi, covariance_mi)
-          p(x|y) ~ N(mean_ma, covariance_ma)
+    i.e.::
+
+        \int p(x|y) p(y_obs) dy_obs = \int p(x,y)/p(y) p(y_obs) dy_obs
+        where p(y_obs) ~ N(mean_mi, covariance_mi)
+              p(x|y) ~ N(mean_ma, covariance_ma)
 
 
     Notation: ma stands for major, mi stands for minor. However this is just to distinguish the two distributions.
 
     Parameters
     ----------
-    mean_p: array, shape (n_features_in,)
+    mean_p : array, shape (n_features_in,)
         Mean of the MVN to be pushed (observational uncertainty)
-    covariance_p: array, shape (n_features_in, n_features_in)
+    covariance_p : array, shape (n_features_in, n_features_in)
         Covariance of the MVN to be pushed (observational uncertainty)
-    gmr_md: GMM model object
+    gmr_md : GMM model object
         The Gaussian mixture model which learned P(x,y)
-    indices: array-like, shape (n_new_features,)
+    indices : array-like, shape (n_new_features,)
         Indices of dimensions to condition on.
     X : array, shape (n_samples, n_features_in)
         Inputs to the major MVN
 
     Returns
-    -----------
+    -------
     GMM model class
     """
     print("conditioned indices are: ", indices)

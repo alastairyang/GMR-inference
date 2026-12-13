@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>probability &#8212; Pi-BASS 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=3b47c8d5" />
+    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="validation" href="validation.html" />
+    <link rel="prev" title="Probability and validation" href="../group2.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Pi-BASS</a></h1>
+
+
+
+<p class="blurb">Basal thermal state inference for ice sheets</p>
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../petermann.html">Petermann Glacier drainage basin demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Synthetic quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../input_contract.html">Input data and grid conventions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../group0.html">Core inference path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group1.html">Physics and observation operators</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../group2.html">Probability and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group3.html">Sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group4.html">Utilities and plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group5.html">Thermal solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group6.html">Simulation, model comparisons and regression</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">API reference</a><ul>
+  <li><a href="../group2.html">Probability and validation</a><ul>
+      <li>Previous: <a href="../group2.html" title="previous chapter">Probability and validation</a></li>
+      <li>Next: <a href="validation.html" title="next chapter">validation</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-probability">
+<span id="probability"></span><h1>probability<a class="headerlink" href="#module-probability" title="Link to this heading">¶</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="probability.to_log_probability_density">
+<span class="sig-prename descclassname"><span class="pre">probability.</span></span><span class="sig-name descname"><span class="pre">to_log_probability_density</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gmm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#probability.to_log_probability_density" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the log probability density for each sample in X.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>X</strong> (<em>array-like</em><em>, </em><em>shape</em><em> (</em><em>n_samples</em><em>, </em><em>n_features</em><em>)</em>) – Data.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>log_prob</strong> (<em>array, shape (n_samples,)</em>) – Log probability density for each sample.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="probability.loglikelihood_thawed">
+<span class="sig-prename descclassname"><span class="pre">probability.</span></span><span class="sig-name descname"><span class="pre">loglikelihood_thawed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#probability.loglikelihood_thawed" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the log likelihood 1 (the thawed base evidence) given the degree to pressure melting point.</p>
+<p>L1 = (1/beta) * Sum_i^N delta_T * dw</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>beta</strong> (<em>scalar</em>) – temperature scale (K) for the exponential parameterization</p></li>
+<li><p><strong>delta_T</strong> (<em>array</em>) – degree to pressure melting point</p></li>
+<li><p><strong>dw</strong> (<em>array</em>) – area of thawed base at each pixel</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>L1</strong> (<em>scalar</em>) – log likelihood 1 value</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="probability.loglikelihood_frozen">
+<span class="sig-prename descclassname"><span class="pre">probability.</span></span><span class="sig-name descname"><span class="pre">loglikelihood_frozen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#probability.loglikelihood_frozen" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the log likelihood 2 (the frozen base evidence) given the degree to pressure melting point.</p>
+<p>L2 = (1/beta) * Sum_i^N delta_T * df</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>beta</strong> (<em>scalar</em>) – temperature scale (K) for the exponential parameterization</p></li>
+<li><p><strong>delta_T</strong> (<em>array</em>) – degree to pressure melting point</p></li>
+<li><p><strong>df</strong> (<em>array</em>) – area of frozen base at each pixel</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>L2</strong> (<em>scalar</em>) – log likelihood 2 value</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="probability.loglikelihood_wf">
+<span class="sig-prename descclassname"><span class="pre">probability.</span></span><span class="sig-name descname"><span class="pre">loglikelihood_wf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beta_w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.02</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#probability.loglikelihood_wf" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the log likelihood of water fraction. This is a hard constraint, where
+if a water fraction exceeds a threshold we assign low likelihood.</p>
+<p>L3 = Sum_i^N log(1/ (1 + exp(1/beta * (wf - wf_threshold))) + eps)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>beta_w</strong> (<em>scalar</em>) – fraction scale for the water fraction likelihood term</p></li>
+<li><p><strong>eps</strong> (<em>scalar</em>) – small value to avoid numerical issues in the likelihood computation</p></li>
+<li><p><strong>wf_threshold</strong> (<em>scalar</em>) – water fraction threshold above which we assign low likelihood (e.g., 0.02 for 2% water fraction)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="probability.log_prior_gp">
+<span class="sig-prename descclassname"><span class="pre">probability.</span></span><span class="sig-name descname"><span class="pre">log_prior_gp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xi</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#probability.log_prior_gp" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the log prior probability of the basal enthalpy field under the GP model.
+The prior is a multivariate standard normal distribution, mathcal{N} sim mathcal{N}(0, I)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>xi</strong> (<em>array</em>) – latent variable vector (n_features,)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>L_gp</strong> (<em>scalar</em>) – log prior probability under the GP model</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="probability.log_prior_gmm">
+<span class="sig-prename descclassname"><span class="pre">probability.</span></span><span class="sig-name descname"><span class="pre">log_prior_gmm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Eb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gmm</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#probability.log_prior_gmm" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the log prior probability of the basal enthalpy field under the GMM model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Eb</strong> (<em>array</em>) – basal enthalpy field (n_features,)</p></li>
+<li><p><strong>gmm</strong> (<em>GaussianMixture</em>) – trained GMM model representing the prior distribution over basal enthalpy fields</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="probability.log_prior_gp_gradient">
+<span class="sig-prename descclassname"><span class="pre">probability.</span></span><span class="sig-name descname"><span class="pre">log_prior_gp_gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xi</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#probability.log_prior_gp_gradient" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the gradient of the log prior probability with respect to xi under the GP model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>xi</strong> (<em>array</em><em>, </em><em>shape</em><em> (</em><em>n_features</em><em>,</em><em>)</em>) – latent variable vector</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>grad</strong> (<em>array, shape (n_features,)</em>) – Gradient of log p(xi) with respect to xi</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="probability.log_prior_gmm_gradient">
+<span class="sig-prename descclassname"><span class="pre">probability.</span></span><span class="sig-name descname"><span class="pre">log_prior_gmm_gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Eb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gmm</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#probability.log_prior_gmm_gradient" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the gradient of the log prior probability with respect to Eb.</p>
+<p>For GMM: p(x) = sum_k pi_k * N(x | mu_k, Sigma_k)
+Gradient: nabla log p(x) = [sum_k r_k * nabla log N_k(x)]
+where r_k is the responsibility (posterior weight) of component k</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Eb</strong> (<em>array</em><em>, </em><em>shape</em><em> (</em><em>n_features</em><em>,</em><em>)</em>) – Input vector (e.g., basal enthalpy field)</p></li>
+<li><p><strong>gmm</strong> (<em>GMM object</em>) – Trained GMM model</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>grad</strong> (<em>array, shape (n_features,)</em>) – Gradient of log p(Eb) with respect to Eb</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="probability.loglikelihoods_sum">
+<span class="sig-prename descclassname"><span class="pre">probability.</span></span><span class="sig-name descname"><span class="pre">loglikelihoods_sum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta_w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dw</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#probability.loglikelihoods_sum" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="probability.log_posterior">
+<span class="sig-prename descclassname"><span class="pre">probability.</span></span><span class="sig-name descname"><span class="pre">log_posterior</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Eb_star_gp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_star_gmm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gmm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta_w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_std</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dw</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_epsilon</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#probability.log_posterior" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the log posterior probability.</p>
+<p><code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">p(Eb</span> <span class="pre">|</span> <span class="pre">evidence)</span></code> is proportional to
+<code class="docutils literal notranslate"><span class="pre">likelihood(thawed_evidence</span> <span class="pre">|</span> <span class="pre">Eb)</span> <span class="pre">+</span> <span class="pre">likelihood(frozen_evidence</span> <span class="pre">|</span> <span class="pre">Eb)</span> <span class="pre">+</span> <span class="pre">log_prior(Eb)</span></code>,
+which leads to the negative log posterior for minimization:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span> <span class="n">log</span> <span class="n">p</span><span class="p">(</span><span class="n">Eb</span> <span class="o">|</span> <span class="n">evidence</span><span class="p">)</span> <span class="o">=</span>  <span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="n">beta</span><span class="p">)</span> <span class="o">*</span> <span class="n">delta_T</span> <span class="o">*</span> <span class="n">dw</span>
+                          <span class="o">-</span>\<span class="n">Sum_i</span><span class="o">^</span><span class="n">N</span> <span class="n">log</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="p">(</span><span class="n">eps</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="o">/</span><span class="n">beta</span><span class="o">*</span><span class="n">delta_T</span><span class="p">))</span> <span class="o">*</span> <span class="n">df</span>
+                          <span class="o">-</span> <span class="n">log</span> <span class="n">P</span><span class="p">(</span><span class="n">Eb</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Eb_star_gp</strong> (<em>array</em>) – latent enthalpy at base in the reduced space for the GP prior (n_feature_latent,)</p></li>
+<li><p><strong>Eb_star_gmm</strong> (<em>array</em>) – latent enthalpy at base in the reduced space for the GMM prior (n_feature_discrepancy,)</p></li>
+<li><p><strong>V</strong> (<em>array</em>) – right singular vectors from PCA (n_features, n_feature_latent)</p></li>
+<li><p><strong>gmm</strong> (<em>GaussianMixture</em>) – trained GMM model representing the prior distribution over basal enthalpy fields</p></li>
+<li><p><strong>beta</strong> (<em>scalar</em>) – temperature scale (K) for the exponential parameterization</p></li>
+<li><p><strong>beta_w</strong> (<em>scalar</em>) – fraction scale for the water fraction likelihood term</p></li>
+<li><p><strong>Tpmp</strong> (<em>array</em>) – pressure melting point at each pixel (n_features,)</p></li>
+<li><p><strong>Eb_mean</strong> (<em>array</em>) – mean of Eb in the training data for reverse standardization (n_features,)</p></li>
+<li><p><strong>Eb_std</strong> (<em>array</em>) – std of Eb in the training data for reverse standardization (n_features,)</p></li>
+<li><p><strong>dw</strong> (<em>array</em>) – fractional area of thawed base at each pixel (n_features,)</p></li>
+<li><p><strong>df</strong> (<em>array</em>) – fractional area of frozen base at each pixel (n_features,)</p></li>
+<li><p><strong>Eb_epsilon</strong> (<em>scalar</em>) – <dl class="simple">
+<dt>small value added to std for relaxation method in reverse standardization</dt><dd><p>to avoid numerical issues (only to be consistent with pre-processing)</p>
+</dd>
+</dl>
+</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="probability.log_posterior_gradient">
+<span class="sig-prename descclassname"><span class="pre">probability.</span></span><span class="sig-name descname"><span class="pre">log_posterior_gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Eb_star_gp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_star_gmm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gmm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta_w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_std</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dw</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#probability.log_posterior_gradient" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the gradient of the log posterior prob wrt Eb.</p>
+<p>Here we use Torch AD for the two likelihood terms and use the analytical gradient for the log prior term</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Eb_star</strong> (<em>array</em>) – basal enthalpy field in the latent space (n_latent_features,)</p></li>
+<li><p><strong>V</strong> (<em>array</em>) – right singular vectors from PCA (n_features, n_latent_feature)</p></li>
+<li><p><strong>gmm</strong> (<em>GaussianMixture</em>) – trained GMM model</p></li>
+<li><p><strong>Tpmp</strong> (<em>array</em>) – pressure melting point at each pixel (n_features,)</p></li>
+<li><p><strong>Eb_mean</strong> (<em>array</em>) – mean of Eb in the training data for reverse standardization (n_features,)</p></li>
+<li><p><strong>Eb_std</strong> (<em>array</em>) – std of Eb in the training data for reverse standardization (n_features,)</p></li>
+<li><p><strong>dw</strong> (<em>array</em>) – fractional area of thawed base at each pixel (n_features,)</p></li>
+<li><p><strong>df</strong> (<em>array</em>) – fractional area of frozen base at each pixel (n_features,)</p></li>
+<li><p><strong>beta</strong> (<em>scalar</em>) – temperature scale (K) for the exponential parameterization</p></li>
+<li><p><strong>beta_w</strong> (<em>scalar</em>) – fraction scale for the water fraction likelihood term</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="probability.log_prior_gmm_hessian">
+<span class="sig-prename descclassname"><span class="pre">probability.</span></span><span class="sig-name descname"><span class="pre">log_prior_gmm_hessian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Eb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gmm</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#probability.log_prior_gmm_hessian" title="Link to this definition">¶</a></dt>
+<dd><p>Analytical Hessian of log GMM prior.</p>
+<p>H[log p(x)] = sum_k r_k(-Sigma_k^{-1} + g_k g_k^T) - (sum_k r_k g_k)(sum_k r_k g_k)^T</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Eb</strong> (<em>np.ndarray</em><em>, </em><em>shape</em><em> (</em><em>n_features</em><em>,</em><em>)</em>)</p></li>
+<li><p><strong>gmm</strong> (<em>trained GMM object</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>hessian</strong> (<em>np.ndarray, shape (n_features, n_features)</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="probability.log_posterior_hessian">
+<span class="sig-prename descclassname"><span class="pre">probability.</span></span><span class="sig-name descname"><span class="pre">log_posterior_hessian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Eb_star</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gmm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta_w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_std</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dw</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#probability.log_posterior_hessian" title="Link to this definition">¶</a></dt>
+<dd><dl class="simple">
+<dt>Hybrid Hessian of log posterior:</dt><dd><ul class="simple">
+<li><p>Likelihood terms: autograd (torch)</p></li>
+<li><p>Prior term:       analytical GMM Hessian</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="probability.finite_difference_check">
+<span class="sig-prename descclassname"><span class="pre">probability.</span></span><span class="sig-name descname"><span class="pre">finite_difference_check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Eb_star_gp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_star_gmm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gmm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta_w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_std</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dw</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_epsilon</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-05</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#probability.finite_difference_check" title="Link to this definition">¶</a></dt>
+<dd><p>Perform finite difference check for the log posterior gradient.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Eb_star_gp</strong> (<em>array</em>) – basal enthalpy field in the latent space for the Gaussian process (n_gp_latent_features,)</p></li>
+<li><p><strong>Eb_star_gmm</strong> (<em>array</em>) – basal enthalpy field in the latent space for the Gaussian mixture model (n_gmm_latent_features,)</p></li>
+<li><p><strong>V</strong> (<em>array</em>) – right singular vectors from PCA (n_features, n_latent_feature)</p></li>
+<li><p><strong>gmm</strong> (<em>GaussianMixture</em>) – trained GMM model</p></li>
+<li><p><strong>Tpmp</strong> (<em>array</em>) – pressure melting point at each pixel (n_features,)</p></li>
+<li><p><strong>Eb_mean</strong> (<em>array</em>) – mean of Eb in the training data for reverse standardization (n_features,)</p></li>
+<li><p><strong>Eb_std</strong> (<em>array</em>) – std of Eb in the training data for reverse standardization (n_features,)</p></li>
+<li><p><strong>dw</strong> (<em>array</em>) – fractional area of thawed base at each pixel (n_features,)</p></li>
+<li><p><strong>df</strong> (<em>array</em>) – fractional area of frozen base at each pixel (n_features,)</p></li>
+<li><p><strong>beta</strong> (<em>scalar</em>) – temperature scale (K) for the exponential parameterization</p></li>
+<li><p><strong>beta_w</strong> (<em>scalar</em>) – fraction scale for the water fraction likelihood term</p></li>
+<li><p><strong>Eb_epsilon</strong> (<em>scalar</em>) – small value added to std for relaxation method in reverse standardization</p></li>
+<li><p><strong>epsilon</strong> (<em>scalar</em>) – small perturbation for finite difference</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>finite_diff_grad</strong> (<em>array</em>) – Gradient computed using finite difference approximation</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Donglai Yang.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../../_sources/api/generated/probability.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -19,6 +19,7 @@ dependencies = [
     "scikit-learn>=1.6.1",
     "scipy>=1.13.1",
     "scores>=1.2.0",
+    "sphinx>=7.4.7",
     "torch>=2.8.0",
     "xarray>=2024.7.0",
 ]

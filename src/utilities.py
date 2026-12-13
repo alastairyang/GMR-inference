@@ -15,14 +15,14 @@ def shape_check(*arrays):
     """  
     Check that all input arrays have the same shape.
 
-    Parameters:
-    -------
-    *arrays: list of arrays
+    Parameters
+    ----------
+    \*arrays : list of arrays
         list of arrays to check
 
-    Raises:
-    -------
-    ValueError: if any two arrays have different shapes
+    Raises
+    ------
+    ValueError : if any two arrays have different shapes
     """
     shapes = [arr.shape for arr in arrays]
     if len(set(shapes)) > 1:
@@ -32,6 +32,7 @@ def shape_check(X, mean, std):
     """
     Checks that mean and std are compatible with X for broadcasting.
     Allows:
+
       - X shape (n_features,) or     with mean/std shape (n_features,)
       - X shape (N, n_features)   with mean/std shape (n_features,)
       - X shape (N, n_features)   with mean/std shape (N, n_features)
@@ -415,16 +416,16 @@ def build_distance_matrix(x, y):
     """
     Build a distance matrix
 
-    Parameters:
-    -------
-    x: array, shape (n,)
+    Parameters
+    ----------
+    x : array, shape (n,)
         1D array of x coordinates
-    y: array, shape (n,)
+    y : array, shape (n,)
         1D array of y coordinates
 
-    Returns:
+    Returns
     -------
-    dist_mtx: array, shape (n, n)
+    dist_mtx : array, shape (n, n)
         distance matrix where dist_mtx[i,j] is the distance between (x[i], y[i]) and (x[j], y[j])
     
     """
@@ -442,9 +443,9 @@ def spatial_density_weighting(coord):
     Originally intended to find a weighting scheme for the evidence poitns
     to reduce overcounting the closely spaced points
 
-    Parameters:
-    -------
-    coord: list of arrays
+    Parameters
+    ----------
+    coord : list of arrays
         list of coordinate arrays (e.g., [x, y]) for the evidence points
     """
     from scipy.stats import gaussian_kde
@@ -466,18 +467,18 @@ def build_decorr_weight_matrix(X_vec, combined_idx):
     """   
     Build a decorrelation weight matrix based covariance (similarity measure)
 
-    Parameters:
-    -------
-    X_vec: array, shape (n_samples, n_features)
+    Parameters
+    ----------
+    X_vec : array, shape (n_samples, n_features)
         Input data vectors
-    combined_idx: array, shape (n_samples,)
+    combined_idx : array, shape (n_samples,)
         Indices of the combined data points
 
-    Returns:
+    Returns
     -------
-    weight_mtx: array, shape (n_samples, n_samples)
+    weight_mtx : array, shape (n_samples, n_samples)
         Decorrelation weight matrix
-    sim_mtx: array, shape (n_samples, n_samples)
+    sim_mtx : array, shape (n_samples, n_samples)
         Similarity matrix
     """
     def redundancy_weights(sim_mtx):
@@ -511,22 +512,22 @@ def low_high_joint_percentile(samples, log_probs, low_percentile=5, high_percent
     """
     Compute the low and high percentiles of the samples based on their log probabilities.
 
-    Parameters:
-    -------
-    samples: array, shape (n_samples, n_features)
+    Parameters
+    ----------
+    samples : array, shape (n_samples, n_features)
         MCMC samples
-    log_probs: array, shape (n_samples,)
+    log_probs : array, shape (n_samples,)
         Log probabilities of the samples
-    low_percentile: float
+    low_percentile : float
         Percentile for the lower bound (default: 5)
-    high_percentile: float
+    high_percentile : float
         Percentile for the upper bound (default: 95)
 
-    Returns:
+    Returns
     -------
-    low_bound: array, shape (n_features,)
+    low_bound : array, shape (n_features,)
         Low percentile bound of the samples
-    high_bound: array, shape (n_features,)
+    high_bound : array, shape (n_features,)
         High percentile bound of the samples
     """
     # Sort samples by log probability (ascending)

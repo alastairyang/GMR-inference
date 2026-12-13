@@ -1,0 +1,142 @@
+% The Tuva beamer theme: white, big figures, and only the slide's number in
+% the footer.
+% Written into every deck folder by Tuva and rewritten before each compile.
+% Plain beamer only, so a deck compiles under pdfLaTeX on Overleaf as well.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemetuva}[2026/10/22 Tuva research deck]
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+
+\definecolor{tuvatext}{HTML}{1A1A1A}
+\definecolor{tuvamuted}{HTML}{6B6B6B}
+\definecolor{tuvaaccent}{HTML}{2F5D8A}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=tuvatext}
+\setbeamercolor{frametitle}{fg=tuvatext,bg=white}
+\setbeamercolor{title}{fg=tuvatext}
+\setbeamercolor{structure}{fg=tuvaaccent}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+
+% Characters the deck's font has no glyph for. XeTeX drops one with only a line
+% in the log, so "ρ = 0.9" reads "= 0.9" on the slide, and an agent's text or a
+% table can hold any of them. Each uses the current font's own glyph if it has
+% one, and otherwise its math symbol; in math it is always the symbol. Here and
+% not in the text Tuva writes, so a table, a derivation and a slide edited by
+% hand are covered too. Only under XeTeX; pdfLaTeX has its own rules for these.
+\ifdefined\XeTeXrevision
+  \newcommand{\tuva@glyph}[2]{%
+    \ifmmode #2\else\iffontchar\font #1 \char #1 \else\ensuremath{#2}\fi\fi}
+  \newcommand{\tuva@unicode}[2]{%
+    \catcode`#1=\active
+    \begingroup\lccode`\~=`#1 \lowercase{\endgroup\protected\def~}{\tuva@glyph{`#1}{#2}}}
+  \tuva@unicode{α}{\alpha}\tuva@unicode{β}{\beta}\tuva@unicode{γ}{\gamma}\tuva@unicode{δ}{\delta}
+  \tuva@unicode{ε}{\varepsilon}\tuva@unicode{ζ}{\zeta}\tuva@unicode{η}{\eta}\tuva@unicode{θ}{\theta}
+  \tuva@unicode{ι}{\iota}\tuva@unicode{κ}{\kappa}\tuva@unicode{λ}{\lambda}\tuva@unicode{μ}{\mu}
+  \tuva@unicode{ν}{\nu}\tuva@unicode{ξ}{\xi}\tuva@unicode{π}{\pi}\tuva@unicode{ρ}{\rho}
+  \tuva@unicode{σ}{\sigma}\tuva@unicode{ς}{\varsigma}\tuva@unicode{τ}{\tau}\tuva@unicode{υ}{\upsilon}
+  \tuva@unicode{φ}{\varphi}\tuva@unicode{ϕ}{\phi}\tuva@unicode{χ}{\chi}\tuva@unicode{ψ}{\psi}
+  \tuva@unicode{ω}{\omega}
+  \tuva@unicode{Γ}{\Gamma}\tuva@unicode{Δ}{\Delta}\tuva@unicode{Θ}{\Theta}\tuva@unicode{Λ}{\Lambda}
+  \tuva@unicode{Ξ}{\Xi}\tuva@unicode{Π}{\Pi}\tuva@unicode{Σ}{\Sigma}\tuva@unicode{Φ}{\Phi}
+  \tuva@unicode{Ψ}{\Psi}\tuva@unicode{Ω}{\Omega}\tuva@unicode{µ}{\mu}
+  \tuva@unicode{≈}{\approx}\tuva@unicode{≤}{\leq}\tuva@unicode{≥}{\geq}\tuva@unicode{≠}{\neq}
+  \tuva@unicode{∼}{\sim}\tuva@unicode{×}{\times}\tuva@unicode{±}{\pm}\tuva@unicode{−}{-}
+  \tuva@unicode{·}{\cdot}\tuva@unicode{→}{\to}\tuva@unicode{←}{\leftarrow}\tuva@unicode{↔}{\leftrightarrow}
+  \tuva@unicode{⇒}{\Rightarrow}\tuva@unicode{∞}{\infty}\tuva@unicode{∝}{\propto}\tuva@unicode{√}{\surd}
+  \tuva@unicode{∂}{\partial}\tuva@unicode{∑}{\sum}\tuva@unicode{∫}{\int}\tuva@unicode{∈}{\in}
+  \tuva@unicode{°}{^\circ}
+\fi
+% Where a slide's title, caption and figures and the deck's title are on the
+% page, for clicking them in Tuva: each is wrapped in a hidden annotation,
+% "tuva:<field>:<line>@<rev>", the line being where TeX was in deck.tex as it
+% set it, and <rev> the version of deck.tex compiled (Tuva writes \tuva@rev
+% below this file before each compile), so an edit is never applied by a line
+% from older slides. Beamer reads a whole frame before setting it, so that line
+% is in the frame (its last), and the frame is what Tuva edits. A figure also
+% says its place on the page and its file, "tuva:figure:<line>:<n>:<md5>@<rev>":
+% graphicx places every file through \Gin@setfile, at the size it ends up, and
+% the MD5 of the file's name as written (with the extension graphicx found)
+% picks its \includegraphics out of the frame, wherever a macro drew another.
+% A line is only marked while TeX reads deck.tex itself: \inputlineno counts
+% the lines of whatever file it is reading, and a frame or caption from an
+% \input file (or a [fragile] frame's body, read back from deck.vrb) would name
+% a line of that file, which is another frame's in deck.tex. LaTeX's
+% \CurrentFile is empty in the main file and names any other.
+% Viewers never show a hidden annotation. Only under XeTeX, which Tuva compiles
+% with; elsewhere (pdfLaTeX on Overleaf) nothing changes.
+\ifdefined\XeTeXrevision
+  \providecommand{\tuva@rev}{}
+  \providecommand{\CurrentFile}{}
+  \newcommand{\tuva@inmain}{%
+    \ifnum\strcmp{\CurrentFile}{}=0 \expandafter\@firstoftwo
+    \else\ifnum\strcmp{\CurrentFile}{\jobname.tex}=0 \expandafter\expandafter\expandafter\@firstoftwo
+    \else\expandafter\expandafter\expandafter\@secondoftwo\fi\fi}
+  \newcommand{\tuva@region}[3]{\tuva@inmain{\special{pdf:bann <</Type/Annot/Subtype/Square/F 2/C []%
+    /Contents (tuva:#1:\the\inputlineno#2@\tuva@rev)>>}#3\special{pdf:eann}}{#3}}
+  \newcommand{\tuvaregion}[2]{\tuva@region{#1}{}{#2}}
+  \newcount\tuva@figures
+  \AddToHook{shipout/after}{\global\tuva@figures=0 }
+  \let\tuva@setfile\Gin@setfile
+  \def\Gin@setfile#1#2#3{\global\advance\tuva@figures by 1 \edef\tuva@file{#3}%
+    \tuva@region{figure}{:\the\tuva@figures:\mdfivesum{\tuva@file}}{\tuva@setfile{#1}{#2}{#3}}}
+\else
+  \newcommand{\tuvaregion}[2]{#2}
+\fi
+
+\setbeamertemplate{frametitle}{\vspace*{0.5em}\tuvaregion{title}{\insertframetitle}\par\vspace*{0.2em}}
+% The footer is the slide's number alone, small and grey at the bottom right:
+% the deck's title is on its title page, not on every slide. The title page
+% has no number and is not counted, so the first slide after it is 1. The
+% number is beamer's frame number less the title page; beamer's page labels
+% (which the app and the PowerPoint export read) stay the frame numbers.
+\def\tuva@titleframe{0}
+\def\tuva@titles{0}
+\setbeamertemplate{footline}{%
+  \ifnum\c@framenumber=\tuva@titleframe\relax\else
+    \leavevmode\hbox to\paperwidth{\hfill
+      {\usebeamerfont{page number in head/foot}\scriptsize\color{tuvamuted}%
+        \the\numexpr\c@framenumber-\tuva@titles\relax}\hspace*{1.2em}}%
+    \vspace*{0.8em}%
+  \fi}
+\setbeamertemplate{title page}{%
+  \xdef\tuva@titleframe{\the\c@framenumber}\gdef\tuva@titles{1}%
+  \vfill{\usebeamerfont{title}\usebeamercolor[fg]{title}\tuvaregion{decktitle}{\inserttitle}\par}%
+  \vspace{1em}{\small\color{tuvamuted}\tuvaregion{deckdate}{\insertdate}\par}\vfill}
+
+% A slide's caption, under its figure: small and quiet, with no "Figure"
+% label. Slides are plain LaTeX: a figure environment, \includegraphics or
+% \input, and \caption.
+\setbeamertemplate{caption}{\raggedright\small\color{tuvamuted}\tuvaregion{caption}{\insertcaption}\par}
+
+% The shortcuts decks used before their slides were plain LaTeX, kept so
+% those decks still compile.
+\newcommand{\tuvafigure}[1]{\begin{center}%
+  \includegraphics[width=\linewidth,height=0.7\textheight,keepaspectratio]{#1}\end{center}}
+\newcommand{\tuvatable}[1]{\begin{center}\small\resizebox{\linewidth}{!}{\input{#1}}\end{center}}
+\newcommand{\tuvanumber}[1]{\vfill\begin{center}{\Huge\input{#1}}\end{center}\vfill}
+\newcommand{\tuvaderivation}[1]{\vfill\input{#1}\vfill}
+\newcommand{\tuvacaption}[1]{\par\vspace{0.3em}{\small\color{tuvamuted}\tuvaregion{caption}{#1}\par}}
+
+% A listing shows the file its \lstinputlisting names, which Tuva checks is in
+% the deck folder, as text (services/rao/decks/latex.py). A macro can spell a
+% listings option out of that check's sight, so once every package is loaded
+% the search path is emptied and set to nothing ever after, and the escapes
+% that would run a listing's text as TeX do nothing, whatever the deck sets.
+\def\tuva@lockedlistings{%
+  \def\lst@inputpath{}%
+  \expandafter\def\csname KV@lst@inputpath\endcsname##1{}%
+  \def\lst@Escape##1##2##3##4{}%
+  \expandafter\def\csname KV@lst@texcl\endcsname##1{}%
+  \let\lst@iftexcl\iffalse}
+\AtBeginDocument{\@ifpackageloaded{listings}{\tuva@lockedlistings}{}}
+% An algorithm in its float: a slide does not float, and a float inside a
+% slide's figure stops the compile, so it is set where it is ([H]), whatever
+% placement it asks for.
+\def\tuva@algorithmhere{%
+  \let\tuva@algorithm\algorithm
+  \renewcommand\algorithm[1][]{\tuva@algorithm[H]}}
+\AtBeginDocument{\@ifpackageloaded{algorithm}{\tuva@algorithmhere}{}}
+\def\tuva@rev{98eb5729c942}

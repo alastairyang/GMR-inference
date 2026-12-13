@@ -68,11 +68,10 @@ class Plotting:
         data       : tuple of dict  — panels to plot (1, 2, or 3 entries)
         background : dict           — hillshade shown in all subplots
         layout     : str
-            'row'        — original single-row layout (default)
-            'main+stack' — one large panel left, two smaller stacked right
-                        data[0] → large panel
-                        data[1] → top-right small panel
-                        data[2] → bottom-right small panel
+            ``'row'``: original single-row layout (default).
+            ``'main+stack'``: one large panel left, two smaller stacked right;
+            ``data[0]`` is the large panel, ``data[1]`` the top-right and
+            ``data[2]`` the bottom-right panel.
 
         Dict keys for each panel:
             'x', 'y', 'data', 'vmin', 'vmax',

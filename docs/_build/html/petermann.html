@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Petermann Glacier drainage basin demo &#8212; Pi-BASS 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=3b47c8d5" />
+    <script src="_static/documentation_options.js?v=01f34227"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation" href="installation.html" />
+    <link rel="prev" title="Pi-BASS" href="index.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Pi-BASS</a></h1>
+
+
+
+<p class="blurb">Basal thermal state inference for ice sheets</p>
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Petermann Glacier drainage basin demo</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#follow-the-notebook">Follow the notebook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#parts-13-learn-the-simulation-prior">Parts 1–3 · Learn the simulation prior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#part-4-incorporate-basal-evidence">Part 4 · Incorporate basal evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#part-5-compare-models-and-quantify-uncertainty">Part 5 · Compare models and quantify uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#part-6-predict-geothermal-heat-flux">Part 6 · Predict geothermal heat flux</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Synthetic quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input_contract.html">Input data and grid conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="index.html" title="previous chapter">Pi-BASS</a></li>
+      <li>Next: <a href="installation.html" title="next chapter">Installation</a></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="petermann-glacier-drainage-basin-demo">
+<h1>Petermann Glacier drainage basin demo<a class="headerlink" href="#petermann-glacier-drainage-basin-demo" title="Link to this heading">¶</a></h1>
+<p>The Petermann Glacier drainage basin in northern Greenland is the primary
+real-world demonstration of Pi-BASS. The analysis asks where the bed reaches
+the pressure melting point and what the resulting thermal state implies for
+geothermal heat flux (GHF).</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="_images/greenland_domain_locator.png"><img alt="Location of the Petermann study domain in Greenland" src="_images/greenland_domain_locator.png" style="width: 420px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Petermann study area in Greenland.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<section id="follow-the-notebook">
+<h2>Follow the notebook<a class="headerlink" href="#follow-the-notebook" title="Link to this heading">¶</a></h2>
+<p>Open <code class="docutils literal notranslate"><span class="pre">petermann-inference/notebooks/Inference.ipynb</span></code> in the separate
+Petermann project. Use its <code class="docutils literal notranslate"><span class="pre">notebooks/</span></code> directory as the working directory
+so that <code class="docutils literal notranslate"><span class="pre">../data/</span></code> and <code class="docutils literal notranslate"><span class="pre">../figs/</span></code> resolve correctly. The notebook needs
+the project’s prepared data and importable source modules. The settings
+below describe this basin and can change for other applications.</p>
+</section>
+<section id="parts-13-learn-the-simulation-prior">
+<h2>Parts 1–3 · Learn the simulation prior<a class="headerlink" href="#parts-13-learn-the-simulation-prior" title="Link to this heading">¶</a></h2>
+<p>Load the four archives listed in <a class="reference internal" href="input_contract.html"><span class="doc">Input data and grid conventions</span></a>. Each simulation
+pairs basal enthalpy (<code class="docutils literal notranslate"><span class="pre">Eb</span></code>) with GHF. <a class="reference internal" href="api/generated/Simulation.html#module-Simulation" title="Simulation"><code class="xref py py-mod docutils literal notranslate"><span class="pre">Simulation</span></code></a> standardizes the
+fields separately and retains 150 PCA scores for each field. The notebook
+then splits the simulations into training, validation and test sets
+(80%, 10% and 10%).</p>
+<p>The validation experiment compares negative log likelihoods for mixtures
+with 1 through 15 components. The notebook fits two components per field.
+Only the enthalpy mixture supplies the simulation prior for thermal inference.</p>
+</section>
+<section id="part-4-incorporate-basal-evidence">
+<h2>Part 4 · Incorporate basal evidence<a class="headerlink" href="#part-4-incorporate-basal-evidence" title="Link to this heading">¶</a></h2>
+<p>Remove cells flagged in <code class="docutils literal notranslate"><span class="pre">conflict_mask</span></code> from both observation masks.
+Give each remaining observation unit weight in its class and zero in the
+other. Unobserved cells have zero weight in both classes.</p>
+<p>The forward model reconstructs enthalpy from the simulation scores and adds
+a spatial discrepancy. The GP modes are projected away from the enthalpy
+PCA basis. This lets the model represent spatial patterns missing from the
+retained simulation modes. The likelihood uses the temperature deficit
+and water fraction with <code class="docutils literal notranslate"><span class="pre">beta</span> <span class="pre">=</span> <span class="pre">0.5</span></code> K and <code class="docutils literal notranslate"><span class="pre">beta_w</span> <span class="pre">=</span> <span class="pre">0.005</span></code>.</p>
+</section>
+<section id="part-5-compare-models-and-quantify-uncertainty">
+<h2>Part 5 · Compare models and quantify uncertainty<a class="headerlink" href="#part-5-compare-models-and-quantify-uncertainty" title="Link to this heading">¶</a></h2>
+<p>The notebook fits three models to the same evidence.</p>
+<ul class="simple">
+<li><p><strong>5A · GMM only</strong> restricts the reconstruction to the simulation modes.</p></li>
+<li><p><strong>5B · GP only</strong> provides a spatial baseline without the mixture prior.</p></li>
+<li><p><strong>5C · GMM + GP</strong> estimates both contributions together. This cell
+rebuilds the GP with 150 modes and <code class="docutils literal notranslate"><span class="pre">sigma_amp</span> <span class="pre">=</span> <span class="pre">100</span></code>, replacing the
+initial amplitude of 50 in Part 4.</p></li>
+</ul>
+<p>For the combined model, L-BFGS-B finds a maximum a posteriori (MAP)
+estimate. A Laplace approximation uses local curvature around that estimate
+to generate draws. The notebook also starts Hamiltonian Monte Carlo at the
+MAP using Pyro’s No-U-Turn Sampler (NUTS), with 500 warmup steps and 3,000
+retained draws. It checks effective sample sizes for both sets of coordinates.</p>
+<p>Each draw gives a temperature deficit at every cell. Compare the MAP with
+the width of the posterior interval to see where the estimated thermal
+state remains uncertain.</p>
+</section>
+<section id="part-6-predict-geothermal-heat-flux">
+<h2>Part 6 · Predict geothermal heat flux<a class="headerlink" href="#part-6-predict-geothermal-heat-flux" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="api/generated/RegressPosterior.html#module-RegressPosterior" title="RegressPosterior"><code class="xref py py-mod docutils literal notranslate"><span class="pre">RegressPosterior</span></code></a> fits a <strong>four-component joint mixture</strong> to paired
+enthalpy and GHF scores. This step learns how the two fields vary together.
+For each enthalpy prediction from the combined model’s <strong>Laplace draws</strong>,
+the notebook requests 200 conditional heat flux samples. The resulting
+mean and interval maps include uncertainty in the thermal state and the
+spread of possible heat fluxes for a given state.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Donglai Yang.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="_sources/petermann.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

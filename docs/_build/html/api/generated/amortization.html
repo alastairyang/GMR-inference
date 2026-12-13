@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>amortization &#8212; Pi-BASS 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=3b47c8d5" />
+    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Sampling" href="../group3.html" />
+    <link rel="prev" title="validation" href="validation.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Pi-BASS</a></h1>
+
+
+
+<p class="blurb">Basal thermal state inference for ice sheets</p>
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../petermann.html">Petermann Glacier drainage basin demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Synthetic quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../input_contract.html">Input data and grid conventions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../group0.html">Core inference path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group1.html">Physics and observation operators</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../group2.html">Probability and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group3.html">Sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group4.html">Utilities and plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group5.html">Thermal solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group6.html">Simulation, model comparisons and regression</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">API reference</a><ul>
+  <li><a href="../group2.html">Probability and validation</a><ul>
+      <li>Previous: <a href="validation.html" title="previous chapter">validation</a></li>
+      <li>Next: <a href="../group3.html" title="next chapter">Sampling</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-amortization">
+<span id="amortization"></span><h1>amortization<a class="headerlink" href="#module-amortization" title="Link to this heading">¶</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="amortization.form_obs_cov_col">
+<span class="sig-prename descclassname"><span class="pre">amortization.</span></span><span class="sig-name descname"><span class="pre">form_obs_cov_col</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colnum</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#amortization.form_obs_cov_col" title="Link to this definition">¶</a></dt>
+<dd><p>Forming the column of the covariance matrix for the observation Y
+This can be used later for computing the V^T * Cov * V term, specifically for computing V^T * Cov</p>
+<dl class="simple">
+<dt>Parameters</dt><dd><p>H: 1xN array, ice thickness array. Here we assume the covariance is a function of ice thickness
+x: 1xN array, x coordinates of the locations
+y: 1xN array, y coordinates of the locations
+mask: 1xN array, mask array indicating present radar observation
+colnum: column number (i.e. location number)</p>
+</dd>
+<dt>Return:</dt><dd><p>cov_col: 1D array, the column of the covariance matrix for the observation Y</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="amortization.build_spatial_covariance_operator">
+<span class="sig-prename descclassname"><span class="pre">amortization.</span></span><span class="sig-name descname"><span class="pre">build_spatial_covariance_operator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">200000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#amortization.build_spatial_covariance_operator" title="Link to this definition">¶</a></dt>
+<dd><p>Constructs a LinearOperator representing the spatial covariance matrix.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>Sigma_op: LinearOperator (n, n)
+n: integer, dimension of the problem</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="amortization.sample_from_spatial_cov">
+<span class="sig-prename descclassname"><span class="pre">amortization.</span></span><span class="sig-name descname"><span class="pre">sample_from_spatial_cov</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_op</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rank</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">200000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#amortization.sample_from_spatial_cov" title="Link to this definition">¶</a></dt>
+<dd><p>Sample from N(mean, Sigma) using low-rank Lanczos approximation.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="amortization.compute_conditional_expected_val">
+<span class="sig-prename descclassname"><span class="pre">amortization.</span></span><span class="sig-name descname"><span class="pre">compute_conditional_expected_val</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gmm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">condition_val</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">200</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#amortization.compute_conditional_expected_val" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="amortization.compute_conditional_std_val_latent">
+<span class="sig-prename descclassname"><span class="pre">amortization.</span></span><span class="sig-name descname"><span class="pre">compute_conditional_std_val_latent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gmm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">condition_val</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pca</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">200</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#amortization.compute_conditional_std_val_latent" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the conditional standard deviation.
+PCA is necessary since variance/std is not a linear operation
+We need to do the std computation in the data space, not in the latent space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>gmm</strong> (<em>GMM model object</em>)</p></li>
+<li><p><strong>index</strong> (<em>array-like</em><em>, </em><em>shape</em><em> (</em><em>n_new_features</em><em>,</em><em>)</em>) – Indices of dimensions to condition on.</p></li>
+<li><p><strong>condition_val</strong> (<em>array</em><em>, </em><em>shape</em><em> (</em><em>n_new_features</em><em>, </em><em>n_samples</em><em>)</em>) – Values of the features to condition on. Each column is a sample.</p></li>
+<li><p><strong>mean_data</strong> (<em>array</em><em>, </em><em>shape</em><em> (</em><em>n_data_space_features</em><em>,</em><em>)</em>) – Mean of the data in the original data space.</p></li>
+<li><p><strong>pca</strong> (<em>PCA object</em>)</p></li>
+<li><p><strong>sample_size</strong> (<em>int</em>) – Number of samples to draw from the conditional distribution for each condition_val sample.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="amortization.pushforward">
+<span class="sig-prename descclassname"><span class="pre">amortization.</span></span><span class="sig-name descname"><span class="pre">pushforward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">md</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">covariance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean_p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">covariance_p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_out</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#amortization.pushforward" title="Link to this definition">¶</a></dt>
+<dd><p>Pushforward a Gaussian distribution through a conditional distribution,
+i.e. <span class="math notranslate nohighlight">\(\int p(x|y) p(z) dz\)</span>, where <span class="math notranslate nohighlight">\(p(z) \sim N(\mathrm{mean\_mi}, \mathrm{cov\_mi})\)</span>
+and <span class="math notranslate nohighlight">\(p(x|y) \sim N(\mathrm{mean\_ma}, \mathrm{cov\_ma})\)</span>.</p>
+<p>Theory: if <span class="math notranslate nohighlight">\(p(x|y) = N(Ay + b, \mathrm{cov\_ma})\)</span> and
+<span class="math notranslate nohighlight">\(p(z) = N(\mu, \mathrm{cov\_mi})\)</span>, then
+<span class="math notranslate nohighlight">\(\int p(x|y) p(z) dz = N(A\mu + b, \mathrm{cov\_ma} + A\,\mathrm{cov\_mi}\,A^T)\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>md</strong> (<em>GMM</em><em> or </em><em>MVN model object</em>) – This is to get the random state seed to ensure consistency.</p></li>
+<li><p><strong>mean</strong> (<em>array</em><em>, </em><em>shape</em><em> (</em><em>n_features</em><em>,</em><em>)</em>) – Mean of MVN</p></li>
+<li><p><strong>covariance</strong> (<em>array</em><em>, </em><em>shape</em><em> (</em><em>n_features</em><em>, </em><em>n_features</em><em>)</em>) – Covariance of MVN</p></li>
+<li><p><strong>mean_p</strong> (<em>array</em><em>, </em><em>shape</em><em> (</em><em>n_features_in</em><em>,</em><em>)</em>) – Mean of the MVN to be pushed</p></li>
+<li><p><strong>covariance_p</strong> (<em>array</em><em>, </em><em>shape</em><em> (</em><em>n_features_in</em><em>, </em><em>n_features_in</em><em>)</em>) – Covariance of the MVN to be pushed</p></li>
+<li><p><strong>i_out</strong> (<em>array</em><em>, </em><em>shape</em><em> (</em><em>n_features_out</em><em>,</em><em>)</em>) – Output feature indices</p></li>
+<li><p><strong>i_in</strong> (<em>array</em><em>, </em><em>shape</em><em> (</em><em>n_features_in</em><em>,</em><em>)</em>) – Input feature indices</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>MVN model object</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="amortization.propagate_uncertainty">
+<span class="sig-prename descclassname"><span class="pre">amortization.</span></span><span class="sig-name descname"><span class="pre">propagate_uncertainty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mean_p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">covariance_p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gmr_md</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indices</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#amortization.propagate_uncertainty" title="Link to this definition">¶</a></dt>
+<dd><p>Propagate the observational uncertainty P(y_obs) through the learned distribution of P(x|y) marginalized from P(x,y)
+using the pushforward operation
+i.e.:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>\<span class="nb">int</span> <span class="n">p</span><span class="p">(</span><span class="n">x</span><span class="o">|</span><span class="n">y</span><span class="p">)</span> <span class="n">p</span><span class="p">(</span><span class="n">y_obs</span><span class="p">)</span> <span class="n">dy_obs</span> <span class="o">=</span> \<span class="nb">int</span> <span class="n">p</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">)</span><span class="o">/</span><span class="n">p</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="n">p</span><span class="p">(</span><span class="n">y_obs</span><span class="p">)</span> <span class="n">dy_obs</span>
+<span class="n">where</span> <span class="n">p</span><span class="p">(</span><span class="n">y_obs</span><span class="p">)</span> <span class="o">~</span> <span class="n">N</span><span class="p">(</span><span class="n">mean_mi</span><span class="p">,</span> <span class="n">covariance_mi</span><span class="p">)</span>
+      <span class="n">p</span><span class="p">(</span><span class="n">x</span><span class="o">|</span><span class="n">y</span><span class="p">)</span> <span class="o">~</span> <span class="n">N</span><span class="p">(</span><span class="n">mean_ma</span><span class="p">,</span> <span class="n">covariance_ma</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Notation: ma stands for major, mi stands for minor. However this is just to distinguish the two distributions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mean_p</strong> (<em>array</em><em>, </em><em>shape</em><em> (</em><em>n_features_in</em><em>,</em><em>)</em>) – Mean of the MVN to be pushed (observational uncertainty)</p></li>
+<li><p><strong>covariance_p</strong> (<em>array</em><em>, </em><em>shape</em><em> (</em><em>n_features_in</em><em>, </em><em>n_features_in</em><em>)</em>) – Covariance of the MVN to be pushed (observational uncertainty)</p></li>
+<li><p><strong>gmr_md</strong> (<em>GMM model object</em>) – The Gaussian mixture model which learned P(x,y)</p></li>
+<li><p><strong>indices</strong> (<em>array-like</em><em>, </em><em>shape</em><em> (</em><em>n_new_features</em><em>,</em><em>)</em>) – Indices of dimensions to condition on.</p></li>
+<li><p><strong>X</strong> (<em>array</em><em>, </em><em>shape</em><em> (</em><em>n_samples</em><em>, </em><em>n_features_in</em><em>)</em>) – Inputs to the major MVN</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>GMM model class</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Donglai Yang.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../../_sources/api/generated/amortization.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>observationOperator &#8212; Pi-BASS 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=3b47c8d5" />
+    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="randomField" href="randomField.html" />
+    <link rel="prev" title="ice" href="ice.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Pi-BASS</a></h1>
+
+
+
+<p class="blurb">Basal thermal state inference for ice sheets</p>
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../petermann.html">Petermann Glacier drainage basin demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Synthetic quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../input_contract.html">Input data and grid conventions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../group0.html">Core inference path</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../group1.html">Physics and observation operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group2.html">Probability and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group3.html">Sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group4.html">Utilities and plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group5.html">Thermal solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group6.html">Simulation, model comparisons and regression</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">API reference</a><ul>
+  <li><a href="../group1.html">Physics and observation operators</a><ul>
+      <li>Previous: <a href="ice.html" title="previous chapter">ice</a></li>
+      <li>Next: <a href="randomField.html" title="next chapter">randomField</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-observationOperator">
+<span id="observationoperator"></span><h1>observationOperator<a class="headerlink" href="#module-observationOperator" title="Link to this heading">¶</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="observationOperator.latent_input_check">
+<span class="sig-prename descclassname"><span class="pre">observationOperator.</span></span><span class="sig-name descname"><span class="pre">latent_input_check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">V</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_star</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#observationOperator.latent_input_check" title="Link to this definition">¶</a></dt>
+<dd><p>Checking the dimensions and compatibility of the latent input tensors.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="observationOperator.latent_waterfraction_operator_enthalpy">
+<span class="sig-prename descclassname"><span class="pre">observationOperator.</span></span><span class="sig-name descname"><span class="pre">latent_waterfraction_operator_enthalpy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">V</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_star</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_std</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#observationOperator.latent_waterfraction_operator_enthalpy" title="Link to this definition">¶</a></dt>
+<dd><dl class="simple">
+<dt>Vectorized obs. operator …</dt><dd><p>mapping from latent PCA coefficients to water fraction.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>V</strong> (<em>torch.Tensor</em>) – <p>PCA component matrix with shape:</p>
+<blockquote>
+<div><p>(n_latent_features, n_physical_features)</p>
+</div></blockquote>
+</p></li>
+<li><p><strong>Eb_star</strong> (<em>torch.Tensor</em>) – <p>Latent PCA coefficients with shape:</p>
+<blockquote>
+<div><p>(n_latent_features, n_samples)</p>
+</div></blockquote>
+</p></li>
+<li><p><strong>Eb_mean</strong> (<em>torch.Tensor</em>) – <p>Mean enthalpy with shape:</p>
+<blockquote>
+<div><p>(n_physical_features,)</p>
+</div></blockquote>
+</p></li>
+<li><p><strong>Eb_std</strong> (<em>torch.Tensor</em>) – <p>Enthalpy standard deviation with shape:</p>
+<blockquote>
+<div><p>(n_physical_features,)</p>
+</div></blockquote>
+</p></li>
+<li><p><strong>Tpmp</strong> (<em>torch.Tensor</em>) – <p>Pressure-melting-point temperature with shape:</p>
+<blockquote>
+<div><p>(n_physical_features,)</p>
+</div></blockquote>
+</p></li>
+<li><p><strong>method</strong> (<em>str</em>) – Reverse-standardization method.</p></li>
+<li><p><strong>epsilon</strong> (<em>float</em><em>, </em><em>optional</em>) – Relaxation constant.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="observationOperator.gp_latent_enthalpy_operator">
+<span class="sig-prename descclassname"><span class="pre">observationOperator.</span></span><span class="sig-name descname"><span class="pre">gp_latent_enthalpy_operator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">V</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">singular_val_mtx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xi_val</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#observationOperator.gp_latent_enthalpy_operator" title="Link to this definition">¶</a></dt>
+<dd><p>Transforming latent Gaussian Process variable to physical enthalpy.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="observationOperator.pca_latent_enthalpy_operator">
+<span class="sig-prename descclassname"><span class="pre">observationOperator.</span></span><span class="sig-name descname"><span class="pre">pca_latent_enthalpy_operator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">V</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_star</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#observationOperator.pca_latent_enthalpy_operator" title="Link to this definition">¶</a></dt>
+<dd><p>Transforming latent PCA coefficients to physical enthalpy.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="observationOperator.enthalpy_to_delta_temperature_operator">
+<span class="sig-prename descclassname"><span class="pre">observationOperator.</span></span><span class="sig-name descname"><span class="pre">enthalpy_to_delta_temperature_operator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Eb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">istorch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#observationOperator.enthalpy_to_delta_temperature_operator" title="Link to this definition">¶</a></dt>
+<dd><p>Operator converting basal enthalpy to temperature to pressure melting [0,Tpmp) .</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="observationOperator.pca_latent_temperature_operator">
+<span class="sig-prename descclassname"><span class="pre">observationOperator.</span></span><span class="sig-name descname"><span class="pre">pca_latent_temperature_operator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">V</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_star</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Eb_std</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#observationOperator.pca_latent_temperature_operator" title="Link to this definition">¶</a></dt>
+<dd><p>Vectorized observation operator acting on latent PCA coefficients.
+The operator returns the degree to pressure melting point</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>V</strong> (<em>torch.Tensor</em>) – <p>PCA component matrix with shape:</p>
+<blockquote>
+<div><p>(n_latent_features, n_physical_features)</p>
+</div></blockquote>
+</p></li>
+<li><p><strong>Eb_star</strong> (<em>torch.Tensor</em>) – <p>Latent PCA coefficients with shape:</p>
+<blockquote>
+<div><p>(n_latent_features, n_samples)</p>
+</div></blockquote>
+</p></li>
+<li><p><strong>Eb_mean</strong> (<em>torch.Tensor</em>) – <p>Mean enthalpy with shape:</p>
+<blockquote>
+<div><p>(n_physical_features,)</p>
+</div></blockquote>
+</p></li>
+<li><p><strong>Eb_std</strong> (<em>torch.Tensor</em>) – <p>Enthalpy standard deviation with shape:</p>
+<blockquote>
+<div><p>(n_physical_features,)</p>
+</div></blockquote>
+</p></li>
+<li><p><strong>Tpmp</strong> (<em>torch.Tensor</em>) – <p>Pressure-melting-point temperature with shape:</p>
+<blockquote>
+<div><p>(n_physical_features,)</p>
+</div></blockquote>
+</p></li>
+<li><p><strong>method</strong> (<em>str</em>) – Reverse-standardization method.</p></li>
+<li><p><strong>epsilon</strong> (<em>float</em><em>, </em><em>optional</em>) – Relaxation constant.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="observationOperator.temperature_binary_hard_operator">
+<span class="sig-prename descclassname"><span class="pre">observationOperator.</span></span><span class="sig-name descname"><span class="pre">temperature_binary_hard_operator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delta_T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dT_cutoff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#observationOperator.temperature_binary_hard_operator" title="Link to this definition">¶</a></dt>
+<dd><p>A simple binary operator that classifies whether the base is thawed or frozen
+based on degree to melting point. Thresholds are user input to acknowledge
+uncertainty in pre-melting or observations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>delta_T</strong> (<em>torch.Tensor</em><em>, </em><em>(</em><em>n_physical_feature</em><em>, </em><em>n_sample</em><em>)</em>) – Degree to melting point.</p></li>
+<li><p><strong>dT_cutoff</strong> (<em>float</em>) – positive; threshold for classifying as thawed or frozen.</p></li>
+<li><p><strong>mask</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em><em>, </em><em>(</em><em>n_physical_feature</em><em>,</em><em>)</em>) – Boolean mask indicating which elements to consider for classification. If None, all elements are considered.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>binary_class</strong> (<em>torch.Tensor</em>) – Binary classification of thawed (1) or frozen (0) base based on the cutoff.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="observationOperator.temperature_binary_soft_operator">
+<span class="sig-prename descclassname"><span class="pre">observationOperator.</span></span><span class="sig-name descname"><span class="pre">temperature_binary_soft_operator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delta_T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clamp_sharpness</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#observationOperator.temperature_binary_soft_operator" title="Link to this definition">¶</a></dt>
+<dd><p>Soft binary classification operator for thawed and frozen base.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="observationOperator.waterfraction_binary_soft_operator">
+<span class="sig-prename descclassname"><span class="pre">observationOperator.</span></span><span class="sig-name descname"><span class="pre">waterfraction_binary_soft_operator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">water_fraction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.02</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#observationOperator.waterfraction_binary_soft_operator" title="Link to this definition">¶</a></dt>
+<dd><p>Soft binary classification operator for water fraction
+where we consider water fraction above a certain threshold
+to be physically unrealistic</p>
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Donglai Yang.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../../_sources/api/generated/observationOperator.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

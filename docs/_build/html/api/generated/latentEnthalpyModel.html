@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>latentEnthalpyModel &#8212; Pi-BASS 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=3b47c8d5" />
+    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="GMMPrior" href="GMMPrior.html" />
+    <link rel="prev" title="Core inference path" href="../group0.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Pi-BASS</a></h1>
+
+
+
+<p class="blurb">Basal thermal state inference for ice sheets</p>
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../petermann.html">Petermann Glacier drainage basin demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Synthetic quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../input_contract.html">Input data and grid conventions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../group0.html">Core inference path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group1.html">Physics and observation operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group2.html">Probability and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group3.html">Sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group4.html">Utilities and plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group5.html">Thermal solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group6.html">Simulation, model comparisons and regression</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">API reference</a><ul>
+  <li><a href="../group0.html">Core inference path</a><ul>
+      <li>Previous: <a href="../group0.html" title="previous chapter">Core inference path</a></li>
+      <li>Next: <a href="GMMPrior.html" title="next chapter">GMMPrior</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-latentEnthalpyModel">
+<span id="latententhalpymodel"></span><h1>latentEnthalpyModel<a class="headerlink" href="#module-latentEnthalpyModel" title="Link to this heading">¶</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="latentEnthalpyModel.as_torch">
+<span class="sig-prename descclassname"><span class="pre">latentEnthalpyModel.</span></span><span class="sig-name descname"><span class="pre">as_torch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">torch.float64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.as_torch" title="Link to this definition">¶</a></dt>
+<dd><p>Convert the input to a PyTorch tensor if it is not already one.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModel">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">latentEnthalpyModel.</span></span><span class="sig-name descname"><span class="pre">latentEnthalpyModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pca</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">torch.float64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModel.to_tensor">
+<span class="sig-name descname"><span class="pre">to_tensor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">requires_grad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModel.to_tensor" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModel.decode_gp">
+<span class="sig-name descname"><span class="pre">decode_gp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModel.decode_gp" title="Link to this definition">¶</a></dt>
+<dd><p>Decode the latent Gaussian process representation into
+the physical basal enthalpy field.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModel.decode_gmm">
+<span class="sig-name descname"><span class="pre">decode_gmm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gmm</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModel.decode_gmm" title="Link to this definition">¶</a></dt>
+<dd><p>Decode the latent Gaussian mixture model + PCA latent
+representation into the physical basal enthalpy field.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModel.enthalpy">
+<span class="sig-name descname"><span class="pre">enthalpy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_gmm</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModel.enthalpy" title="Link to this definition">¶</a></dt>
+<dd><p>Construct the total physical basal enthalpy field
+Decode standardized enthalpy from latent representation,
+then reverse-standardize back to the physical enthalpy field.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModel.physical_state">
+<span class="sig-name descname"><span class="pre">physical_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_gmm</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModel.physical_state" title="Link to this definition">¶</a></dt>
+<dd><p>Construct physical basal thermal state.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModelGMMOnly">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">latentEnthalpyModel.</span></span><span class="sig-name descname"><span class="pre">latentEnthalpyModelGMMOnly</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pca</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">torch.float64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModelGMMOnly" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Bayesian inference over Gaussian Mixture Model latent representations learned over
+the PCA-reduced latent space of the simulation ensemble.</p>
+<p>This class contains the essential methods for computing log likelihood, prior, and
+posterior (As well as the gradients) of the latent representations.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModelGMMOnly.to_tensor">
+<span class="sig-name descname"><span class="pre">to_tensor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">requires_grad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModelGMMOnly.to_tensor" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModelGMMOnly.decode_gmm">
+<span class="sig-name descname"><span class="pre">decode_gmm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gmm</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModelGMMOnly.decode_gmm" title="Link to this definition">¶</a></dt>
+<dd><p>Decode the latent Gaussian mixture model + PCA latent
+representation into the physical basal enthalpy field.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModelGMMOnly.enthalpy">
+<span class="sig-name descname"><span class="pre">enthalpy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gmm</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModelGMMOnly.enthalpy" title="Link to this definition">¶</a></dt>
+<dd><p>Construct the total physical basal enthalpy field
+Decode standardized enthalpy from latent representation,
+then reverse-standardize back to the physical enthalpy field.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModelGMMOnly.physical_state">
+<span class="sig-name descname"><span class="pre">physical_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gmm</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModelGMMOnly.physical_state" title="Link to this definition">¶</a></dt>
+<dd><p>Construct physical basal thermal state.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModelGPOnly">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">latentEnthalpyModel.</span></span><span class="sig-name descname"><span class="pre">latentEnthalpyModelGPOnly</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">torch.float64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModelGPOnly" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Bayesian inference over Gaussian Mixture Model latent representations learned over
+the PCA-reduced latent space of the simulation ensemble.</p>
+<p>This class contains the essential methods for computing log likelihood, prior, and
+posterior (As well as the gradients) of the latent representations.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModelGPOnly.to_tensor">
+<span class="sig-name descname"><span class="pre">to_tensor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">requires_grad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModelGPOnly.to_tensor" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModelGPOnly.decode_gp">
+<span class="sig-name descname"><span class="pre">decode_gp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModelGPOnly.decode_gp" title="Link to this definition">¶</a></dt>
+<dd><p>Decode the latent Gaussian process representation into
+the physical basal enthalpy field.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModelGPOnly.enthalpy">
+<span class="sig-name descname"><span class="pre">enthalpy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModelGPOnly.enthalpy" title="Link to this definition">¶</a></dt>
+<dd><p>Construct the total physical basal enthalpy field
+Decode standardized enthalpy from latent representation,
+then reverse-standardize back to the physical enthalpy field.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="latentEnthalpyModel.latentEnthalpyModelGPOnly.physical_state">
+<span class="sig-name descname"><span class="pre">physical_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.latentEnthalpyModelGPOnly.physical_state" title="Link to this definition">¶</a></dt>
+<dd><p>Construct physical basal thermal state.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="latentEnthalpyModel.BasalEvidence">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">latentEnthalpyModel.</span></span><span class="sig-name descname"><span class="pre">BasalEvidence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">torch.Tensor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thawed_mask</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">torch.Tensor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frozen_mask</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">torch.Tensor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thawed_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">torch.Tensor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frozen_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">torch.Tensor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.BasalEvidence" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="latentEnthalpyModel.BasalEvidence.Tpmp">
+<span class="sig-name descname"><span class="pre">Tpmp</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tensor</span></em><a class="headerlink" href="#latentEnthalpyModel.BasalEvidence.Tpmp" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="latentEnthalpyModel.BasalEvidence.thawed_mask">
+<span class="sig-name descname"><span class="pre">thawed_mask</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tensor</span></em><a class="headerlink" href="#latentEnthalpyModel.BasalEvidence.thawed_mask" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="latentEnthalpyModel.BasalEvidence.frozen_mask">
+<span class="sig-name descname"><span class="pre">frozen_mask</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tensor</span></em><a class="headerlink" href="#latentEnthalpyModel.BasalEvidence.frozen_mask" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="latentEnthalpyModel.BasalEvidence.thawed_fraction">
+<span class="sig-name descname"><span class="pre">thawed_fraction</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tensor</span></em><a class="headerlink" href="#latentEnthalpyModel.BasalEvidence.thawed_fraction" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="latentEnthalpyModel.BasalEvidence.frozen_fraction">
+<span class="sig-name descname"><span class="pre">frozen_fraction</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tensor</span></em><a class="headerlink" href="#latentEnthalpyModel.BasalEvidence.frozen_fraction" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="latentEnthalpyModel.BasalEvidence.from_arrays">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_arrays</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thawed_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frozen_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dw</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">torch.float64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.BasalEvidence.from_arrays" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="latentEnthalpyModel.PosteriorConfig">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">latentEnthalpyModel.</span></span><span class="sig-name descname"><span class="pre">PosteriorConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta_w</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">water_fraction_threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.02</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#latentEnthalpyModel.PosteriorConfig" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="latentEnthalpyModel.PosteriorConfig.beta">
+<span class="sig-name descname"><span class="pre">beta</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#latentEnthalpyModel.PosteriorConfig.beta" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="latentEnthalpyModel.PosteriorConfig.beta_w">
+<span class="sig-name descname"><span class="pre">beta_w</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#latentEnthalpyModel.PosteriorConfig.beta_w" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="latentEnthalpyModel.PosteriorConfig.eps">
+<span class="sig-name descname"><span class="pre">eps</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.01</span></em><a class="headerlink" href="#latentEnthalpyModel.PosteriorConfig.eps" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="latentEnthalpyModel.PosteriorConfig.water_fraction_threshold">
+<span class="sig-name descname"><span class="pre">water_fraction_threshold</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.02</span></em><a class="headerlink" href="#latentEnthalpyModel.PosteriorConfig.water_fraction_threshold" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Donglai Yang.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../../_sources/api/generated/latentEnthalpyModel.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

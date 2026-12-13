@@ -5,7 +5,8 @@ class OperatorRegression:
     """
     Reduced-rank operator regression with ridge regularization.
 
-    Solves:
+    Solves::
+
         minimize_G ||Y - G @ X||_F^2 + lambda_ * ||G||_F^2
         subject to rank(G) <= rank
     

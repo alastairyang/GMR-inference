@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>enthalpyPosteriorGPOnly &#8212; Pi-BASS 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=3b47c8d5" />
+    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="prev" title="enthalpyPosteriorGMMOnly" href="enthalpyPosteriorGMMOnly.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Pi-BASS</a></h1>
+
+
+
+<p class="blurb">Basal thermal state inference for ice sheets</p>
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../petermann.html">Petermann Glacier drainage basin demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Synthetic quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../input_contract.html">Input data and grid conventions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../group0.html">Core inference path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group1.html">Physics and observation operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group2.html">Probability and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group3.html">Sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group4.html">Utilities and plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group5.html">Thermal solver</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../group6.html">Simulation, model comparisons and regression</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">API reference</a><ul>
+  <li><a href="../group6.html">Simulation, model comparisons and regression</a><ul>
+      <li>Previous: <a href="enthalpyPosteriorGMMOnly.html" title="previous chapter">enthalpyPosteriorGMMOnly</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-enthalpyPosteriorGPOnly">
+<span id="enthalpyposteriorgponly"></span><h1>enthalpyPosteriorGPOnly<a class="headerlink" href="#module-enthalpyPosteriorGPOnly" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">enthalpyPosteriorGPOnly.</span></span><span class="sig-name descname"><span class="pre">enthalpyPosteriorGPOnly</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">forward_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evidence</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Bayesian inference over Gaussian Process and Gaussian Mixture Model
+latent representations.</p>
+<p>This class contains the essential methods for computing log likelihood, prior, and
+posterior (As well as the gradients) of the latent representations.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.thawed_log_likelihood">
+<span class="sig-name descname"><span class="pre">thawed_log_likelihood</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delta_T</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.thawed_log_likelihood" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.frozen_log_likelihood">
+<span class="sig-name descname"><span class="pre">frozen_log_likelihood</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delta_T</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.frozen_log_likelihood" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.water_fraction_log_likelihood">
+<span class="sig-name descname"><span class="pre">water_fraction_log_likelihood</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">water_fraction</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.water_fraction_log_likelihood" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.log_likelihood">
+<span class="sig-name descname"><span class="pre">log_likelihood</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.log_likelihood" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.gp_log_prior">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">gp_log_prior</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.gp_log_prior" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.log_prob">
+<span class="sig-name descname"><span class="pre">log_prob</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gp</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.log_prob" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.gradient">
+<span class="sig-name descname"><span class="pre">gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.gradient" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.packed_gradient">
+<span class="sig-name descname"><span class="pre">packed_gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.packed_gradient" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.hessian">
+<span class="sig-name descname"><span class="pre">hessian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.hessian" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the Hessian of the log posterior with respect to z_gp.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.laplace_approx">
+<span class="sig-name descname"><span class="pre">laplace_approx</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_sample</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.laplace_approx" title="Link to this definition">¶</a></dt>
+<dd><p>Laplace approximation of the posterior
+Take samples from the Laplace approximation of the posterior</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.log_prior_gp_gradient">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">log_prior_gp_gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z_gp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#enthalpyPosteriorGPOnly.enthalpyPosteriorGPOnly.log_prior_gp_gradient" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Donglai Yang.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../../_sources/api/generated/enthalpyPosteriorGPOnly.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

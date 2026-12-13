@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ice &#8212; Pi-BASS 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=3b47c8d5" />
+    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="observationOperator" href="observationOperator.html" />
+    <link rel="prev" title="Physics and observation operators" href="../group1.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Pi-BASS</a></h1>
+
+
+
+<p class="blurb">Basal thermal state inference for ice sheets</p>
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../petermann.html">Petermann Glacier drainage basin demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Synthetic quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../input_contract.html">Input data and grid conventions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../group0.html">Core inference path</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../group1.html">Physics and observation operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group2.html">Probability and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group3.html">Sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group4.html">Utilities and plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group5.html">Thermal solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group6.html">Simulation, model comparisons and regression</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">API reference</a><ul>
+  <li><a href="../group1.html">Physics and observation operators</a><ul>
+      <li>Previous: <a href="../group1.html" title="previous chapter">Physics and observation operators</a></li>
+      <li>Next: <a href="observationOperator.html" title="next chapter">observationOperator</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-ice">
+<span id="ice"></span><h1>ice<a class="headerlink" href="#module-ice" title="Link to this heading">¶</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="ice.compute_pmp">
+<span class="sig-prename descclassname"><span class="pre">ice.</span></span><span class="sig-name descname"><span class="pre">compute_pmp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">H</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ice.compute_pmp" title="Link to this definition">¶</a></dt>
+<dd><p>compute pressure melting point</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ice.enthalpy_to_temperature">
+<span class="sig-prename descclassname"><span class="pre">ice.</span></span><span class="sig-name descname"><span class="pre">enthalpy_to_temperature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Eb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Cp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2093.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">223.15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">istorch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ice.enthalpy_to_temperature" title="Link to this definition">¶</a></dt>
+<dd><p>Compute temperature from enthalpy</p>
+<p>Tb = Tpmp if Eb &gt; Cp*(Tpmp-T0)
+Tb = (Eb + Cp*T0)/Cp if Eb &lt;= Cp*(Tpmp-T0)</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ice.enthalpy_to_water_fraction">
+<span class="sig-prename descclassname"><span class="pre">ice.</span></span><span class="sig-name descname"><span class="pre">enthalpy_to_water_fraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Eb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Cp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2093.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">223.15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">istorch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ice.enthalpy_to_water_fraction" title="Link to this definition">¶</a></dt>
+<dd><p>Compute water fraction from enthalpy</p>
+<p>w = 0 if Eb &lt;= Cp*(Tpmp-T0)
+w = (Eb - Cp*(Tpmp-T0))/(L + Cp*(Tpmp-T0)) if Eb &gt; Cp*(Tpmp-T0)</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ice.defineActivationEnergies">
+<span class="sig-prename descclassname"><span class="pre">ice.</span></span><span class="sig-name descname"><span class="pre">defineActivationEnergies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">T</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ice.defineActivationEnergies" title="Link to this definition">¶</a></dt>
+<dd><p>Compute activation energies for creep, grain growth, and grain boundary mobility.</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><p>T : array-like or float — Temperature in Kelvin</p>
+</dd>
+<dt>Returns:</dt><dd><p>Qg : ndarray — Activation energy for grain growth (J/mol)
+Qc : ndarray — Activation energy for creep (J/mol)
+Qm : ndarray — Activation energy for grain boundary mobility (J/mol)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ice.computeGlenFlowRateParameter">
+<span class="sig-prename descclassname"><span class="pre">ice.</span></span><span class="sig-name descname"><span class="pre">computeGlenFlowRateParameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">T</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ice.computeGlenFlowRateParameter" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the Glen flow rate parameter A (Arrhenius-type).</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><p>T : array-like or float — Temperature in Kelvin</p>
+</dd>
+<dt>Returns:</dt><dd><p>Aglen : ndarray — Glen flow rate parameter (Pa^-3 s^-1)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ice.driving_stress">
+<span class="sig-prename descclassname"><span class="pre">ice.</span></span><span class="sig-name descname"><span class="pre">driving_stress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ice.driving_stress" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ice.delta_driving_stress">
+<span class="sig-prename descclassname"><span class="pre">ice.</span></span><span class="sig-name descname"><span class="pre">delta_driving_stress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delta_alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ice.delta_driving_stress" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ice.strain_heating">
+<span class="sig-prename descclassname"><span class="pre">ice.</span></span><span class="sig-name descname"><span class="pre">strain_heating</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">250</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ice.strain_heating" title="Link to this definition">¶</a></dt>
+<dd><p>Ice strain heating due to vertical shear deformation.</p>
+<p>Parameters:
+alpha : array-like or float — Surface slope (dimensionless)
+H     : array-like or float — Ice thickness (m)
+z     : array-like or float — [0, H] Vertical coordinate (m)
+n     : int — Glen’s flow law exponent (default: 3)
+T     : array-like or float — Temperature in Kelvin (default: 250 K)</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ice.shallow_ice">
+<span class="sig-prename descclassname"><span class="pre">ice.</span></span><span class="sig-name descname"><span class="pre">shallow_ice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">E</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ice.shallow_ice" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the ice surface velocity using the shallow ice approximation (SIA).</p>
+<p>Parameters:
+H     : array-like or float — Ice thickness (m)
+alpha : array-like or float — Surface slope (dimensionless)
+T     : array-like or float — Temperature in Kelvin
+E     : float — Enhancement factor (default: 1)</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ice.temperature_to_conductivity">
+<span class="sig-prename descclassname"><span class="pre">ice.</span></span><span class="sig-name descname"><span class="pre">temperature_to_conductivity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6.6e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Epure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">E_Hp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">E_ssCl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu_Hp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu_ssCl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.43</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">molar_ssCl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.2e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">molar_Hp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.7e-06</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ice.temperature_to_conductivity" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate ice conductivity from temperature assuming Arrhenius relationship.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>T</strong> (<em>float</em><em> or </em><em>np.ndarray</em>) – Temperature in Kelvin.</p></li>
+<li><p><strong>sigma0</strong> (<em>float</em><em>, </em><em>optional</em>) – Default 6.6e-6.</p></li>
+<li><p><strong>Epure</strong> (<em>float</em><em>, </em><em>optional</em>) – Activation energy for pure ice (J). Default 0.55 eV.</p></li>
+<li><p><strong>E_Hp</strong> (<em>float</em><em>, </em><em>optional</em>) – Activation energy for H+ (J). Default 0.20 eV.</p></li>
+<li><p><strong>E_ssCl</strong> (<em>float</em><em>, </em><em>optional</em>) – Activation energy for ss-Cl (J). Default 0.19 eV.</p></li>
+<li><p><strong>mu_Hp</strong> (<em>float</em><em>, </em><em>optional</em>) – Default 3.2.</p></li>
+<li><p><strong>mu_ssCl</strong> (<em>float</em><em>, </em><em>optional</em>) – Default 0.43.</p></li>
+<li><p><strong>molar_ssCl</strong> (<em>float</em><em>, </em><em>optional</em>) – Molar concentration of ss-Cl (mol). Default 4.2e-6.</p></li>
+<li><p><strong>molar_Hp</strong> (<em>float</em><em>, </em><em>optional</em>) – Molar concentration of H+ (mol). Default 2.7e-6.
+(Corrected value from Table 2 of MacGregor 2007.)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>sigma</strong> (<em>float or np.ndarray</em>) – Conductivity (S/m).</p>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<p>MacGregor (2007), Table 1 &amp; 2.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ice.conductivity_to_attenu_rate">
+<span class="sig-prename descclassname"><span class="pre">ice.</span></span><span class="sig-name descname"><span class="pre">conductivity_to_attenu_rate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ice.conductivity_to_attenu_rate" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate one-way attenuation rate from a conductivity profile.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sigma</strong> (<em>float</em><em> or </em><em>np.ndarray</em>) – Conductivity (S/m).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>N</strong> (<em>float or np.ndarray</em>) – Attenuation rate (dB/km).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ice.attenu_rate_to_temperature">
+<span class="sig-prename descclassname"><span class="pre">ice.</span></span><span class="sig-name descname"><span class="pre">attenu_rate_to_temperature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">N</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(200.0,</span> <span class="pre">293.15)</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ice.attenu_rate_to_temperature" title="Link to this definition">¶</a></dt>
+<dd><p>Solve for ice temperature T (K) given a target attenuation rate N (dB/km).</p>
+<dl class="simple">
+<dt>Inverts the chain:</dt><dd><p>T  –&gt;  temperature_to_conductivity()  –&gt;  conductivity_to_attenu_rate()  –&gt;  N</p>
+</dd>
+</dl>
+<p>Uses Brent’s method (bracketed root-finding) — robust and derivative-free.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>N</strong> (<em>float</em><em> or </em><em>array-like</em>) – Target attenuation rate(s) in dB/km.</p></li>
+<li><p><strong>T_bounds</strong> (<em>tuple</em><em> of </em><em>float</em><em>, </em><em>optional</em>) – (T_min, T_max) search bracket in Kelvin. Default (200, 273.15).
+Must bracket the root, i.e. N(T_min) &lt; target &lt; N(T_max).</p></li>
+<li><p><strong>**kwargs</strong> – Any keyword argument accepted by temperature_to_conductivity()
+(e.g. sigma0, molar_Hp, Epure, …).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>T_solved</strong> (<em>float or np.ndarray</em>) – Temperature(s) in Kelvin corresponding to each input N value.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the target N lies outside the physically reachable range within
+    T_bounds, or if the bracket does not contain a sign change.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>N is a monotonically increasing function of T, so a unique solution
+always exists within a valid bracket.</p>
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Donglai Yang.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../../_sources/api/generated/ice.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

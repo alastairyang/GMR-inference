@@ -1,0 +1,16 @@
+{
+ "version": 2,
+ "default": "/home/donglaiyang/Documents/Georgia-Tech/Research/GMR-inference/.venv",
+ "environments": [
+  {
+   "prefix": "/home/donglaiyang/Documents/Georgia-Tech/Research/GMR-inference/.venv",
+   "trusted": false
+  }
+ ],
+ "compute": {
+  "target": "local",
+  "gpu": true,
+  "machine_id": null
+ },
+ "signature": "1c264380923a179b48f988f5261798a89ebba3b2f0ccec2482b6322de9d7193f"
+}

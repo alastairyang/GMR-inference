@@ -266,10 +266,9 @@ class ice_thermal_numeric:
 
     def solve_advection(self, t, halfstep=False):
         """
-        Solve the advection step using upwind scheme
-        note:
-            domain top is [0], bottom is [-1]
-            w > 0 means flow upward
+        Solve the advection step using upwind scheme.
+
+        Note: domain top is ``[0]``, bottom is ``[-1]``; ``w > 0`` means flow upward.
         """
         with warnings.catch_warnings():
             warnings.filterwarnings("error", category=RuntimeWarning)

@@ -1,0 +1,1 @@
+Your GMR inference maps basal temperature over West Antarctica from radar thawed/frozen evidence, and you keep WAIS Divide coordinates in the inputs. I will read your posterior mean and std Tb near WAIS Divide and compare them with pressure melting, which the borehole points to.

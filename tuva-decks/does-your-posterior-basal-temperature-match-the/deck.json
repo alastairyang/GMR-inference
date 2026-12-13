@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "title": "Does your posterior basal temperature match the WAIS Divide borehole?",
+  "revision": 4,
+  "slides_rev": 1,
+  "slides": [
+    {
+      "id": "s6d2fdf0ab5",
+      "title": "It can't be tested at the borehole: WAIS Divide falls just outside your valid mask. The nearest posterior pixels (30 to 50 km away) are 3 to 12 K below melting, which fits your frozen-base label.",
+      "boxes": [
+        {
+          "id": "title-s6d2fdf0ab5",
+          "x": 60.0,
+          "y": 28.0,
+          "w": 840.0,
+          "h": 150.0,
+          "rotation": 0.0,
+          "style": {
+            "font_size": 30.0,
+            "bold": true,
+            "color": "#111827",
+            "valign": "bottom"
+          },
+          "rev": 2,
+          "kind": "text",
+          "text": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "It can't be tested at the borehole: WAIS Divide falls just outside your valid mask. The nearest posterior pixels (30 to 50 km away) are 3 to 12 K below melting, which fits your frozen-base label."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "ba71b7ad0b9",
+          "x": 160.0,
+          "y": 130.0,
+          "w": 840.0,
+          "h": 340.0,
+          "rotation": 0.0,
+          "rev": 4,
+          "kind": "figure",
+          "artifact_id": "49fc4946-3255-4537-b6c5-8646b6098bb1",
+          "fit": "contain"
+        },
+        {
+          "id": "b3b0d63b4e0",
+          "x": 60.0,
+          "y": 462.0,
+          "w": 840.0,
+          "h": 50.0,
+          "rotation": 0.0,
+          "style": {
+            "font_size": 16.0,
+            "align": "center"
+          },
+          "rev": 1,
+          "kind": "text",
+          "text": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "WAIS Divide maps to a NaN pixel at the domain's east edge, and no valid posterior pixel lies within 30 km of it."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "",
+      "artifact_id": "49fc4946-3255-4537-b6c5-8646b6098bb1",
+      "rev": 1,
+      "boxes_rev": 1
+    }
+  ]
+}

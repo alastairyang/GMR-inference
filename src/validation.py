@@ -10,11 +10,11 @@ def bayesian_information_criterion(model, X_validate, Y_validate, n):
     The idea is that adding parameters increases the likelihood, but also increases the complexity of
     and thus leads to overfitting. 
 
-    BIC = k * ln(n) - 2 * ln(hat{L})
-    where \hat{L} is the max value of the likelihood function of model M. Here it is just 
-    the conditional probability on validation set using the fitted GMM model after EM algorithm.
-          n is the number of the data points in x / number of obs / number of samples
-          k is the number of parameters in the model M
+    ``BIC = k * ln(n) - 2 * ln(Lhat)``, where ``Lhat`` is the max value of the
+    likelihood function of model M. Here it is just the conditional probability on
+    the validation set using the fitted GMM model after the EM algorithm.
+    ``n`` is the number of data points in x / number of obs / number of samples and
+    ``k`` is the number of parameters in the model M.
     """
     
     

@@ -122,18 +122,18 @@ def loglikelihood_thawed(beta, delta_T, dw):
 
     L1 = (1/beta) * \Sum_i^N delta_T * dw
 
-    Parameters:
-    -------
-    beta: scalar
+    Parameters
+    ----------
+    beta : scalar
         temperature scale (K) for the exponential parameterization
-    delta_T: array
+    delta_T : array
         degree to pressure melting point
-    dw: array
+    dw : array
         area of thawed base at each pixel
 
-    Returns:
+    Returns
     -------
-    L1: scalar
+    L1 : scalar
         log likelihood 1 value
     """
     # shape check first
@@ -146,18 +146,18 @@ def loglikelihood_frozen(beta, delta_T, df, eps = 0.01):
 
     L2 = (1/beta) * \Sum_i^N delta_T * df
 
-    Parameters:
-    -------
-    beta: scalar
+    Parameters
+    ----------
+    beta : scalar
         temperature scale (K) for the exponential parameterization
-    delta_T: array
+    delta_T : array
         degree to pressure melting point
-    df: array
+    df : array
         area of frozen base at each pixel
 
-    Returns:
+    Returns
     -------
-    L2: scalar
+    L2 : scalar
         log likelihood 2 value
     """
     shape_check(delta_T, df)
@@ -170,13 +170,13 @@ def loglikelihood_wf(beta_w, Eb, Tpmp, eps = 0.01, wf_threshold=0.02):
 
     L3 = \Sum_i^N log(1/ (1 + exp(1/beta * (wf - wf_threshold))) + eps)  
 
-    Parameters:
-    -------
-    beta_w: scalar
+    Parameters
+    ----------
+    beta_w : scalar
         fraction scale for the water fraction likelihood term
-    eps: scalar
+    eps : scalar
         small value to avoid numerical issues in the likelihood computation
-    wf_threshold: scalar
+    wf_threshold : scalar
         water fraction threshold above which we assign low likelihood (e.g., 0.02 for 2% water fraction)
     """
     wf = enthalpy_to_water_fraction(Eb, Tpmp)
@@ -187,14 +187,14 @@ def log_prior_gp(xi):
     Compute the log prior probability of the basal enthalpy field under the GP model.
     The prior is a multivariate standard normal distribution, \mathcal{N} \sim \mathcal{N}(0, I)
 
-    Parameters:
-    -------
-    xi: array
+    Parameters
+    ----------
+    xi : array
         latent variable vector (n_features,)
 
-    Returns:
+    Returns
     -------
-    L_gp: scalar
+    L_gp : scalar
         log prior probability under the GP model
     """
     return -0.5 * torch.sum(xi**2)
@@ -203,11 +203,11 @@ def log_prior_gmm(Eb, gmm):
     """   
     Compute the log prior probability of the basal enthalpy field under the GMM model.
 
-    Parameters:
-    -------
-    Eb: array
+    Parameters
+    ----------
+    Eb : array
         basal enthalpy field (n_features,)
-    gmm: GaussianMixture
+    gmm : GaussianMixture
         trained GMM model representing the prior distribution over basal enthalpy fields
     """
 
@@ -217,14 +217,14 @@ def log_prior_gp_gradient(xi):
     """
     Compute the gradient of the log prior probability with respect to xi under the GP model.
 
-    Parameters:
-    -----------
-    xi: array, shape (n_features,)
+    Parameters
+    ----------
+    xi : array, shape (n_features,)
         latent variable vector
 
-    Returns:
-    --------
-    grad: array, shape (n_features,)
+    Returns
+    -------
+    grad : array, shape (n_features,)
         Gradient of log p(xi) with respect to xi
     """
     return -xi
@@ -237,16 +237,16 @@ def log_prior_gmm_gradient(Eb, gmm):
     Gradient: nabla log p(x) = [sum_k r_k * nabla log N_k(x)] 
     where r_k is the responsibility (posterior weight) of component k
     
-    Parameters:
-    -----------
-    Eb: array, shape (n_features,)
+    Parameters
+    ----------
+    Eb : array, shape (n_features,)
         Input vector (e.g., basal enthalpy field)
-    gmm: GMM object
+    gmm : GMM object
         Trained GMM model
     
-    Returns:
-    --------
-    grad: array, shape (n_features,)
+    Returns
+    -------
+    grad : array, shape (n_features,)
         Gradient of log p(Eb) with respect to Eb
     """
 
@@ -309,40 +309,42 @@ def log_posterior(
         Eb_epsilon, 
         verbose = False
     ):
-    """   
-    Compute the log posterior probability 
-    
-    log p(Eb | evidence) \propto likelihood(thawed_evidence | Eb) + likelihood(frozen_evidence | Eb) + log_prior(Eb)
-    leads to negative log posterior for minimization
-    - log p(Eb | evidence) =  (1/beta) * delta_T * dw
-                              -\Sum_i^N log(1+(eps-1)*exp(-1/beta*delta_T)) * df
-                              - log P(Eb)
+    r"""
+    Compute the log posterior probability.
 
-    Parameters:
-    -------
-    Eb_star_gp: array
+    ``log p(Eb | evidence)`` is proportional to
+    ``likelihood(thawed_evidence | Eb) + likelihood(frozen_evidence | Eb) + log_prior(Eb)``,
+    which leads to the negative log posterior for minimization::
+
+        - log p(Eb | evidence) =  (1/beta) * delta_T * dw
+                                  -\Sum_i^N log(1+(eps-1)*exp(-1/beta*delta_T)) * df
+                                  - log P(Eb)
+
+    Parameters
+    ----------
+    Eb_star_gp : array
         latent enthalpy at base in the reduced space for the GP prior (n_feature_latent,)
-    Eb_star_gmm: array
+    Eb_star_gmm : array
         latent enthalpy at base in the reduced space for the GMM prior (n_feature_discrepancy,)
-    V: array
+    V : array
         right singular vectors from PCA (n_features, n_feature_latent)
-    gmm: GaussianMixture
+    gmm : GaussianMixture
         trained GMM model representing the prior distribution over basal enthalpy fields
-    beta: scalar
+    beta : scalar
         temperature scale (K) for the exponential parameterization
-    beta_w: scalar
+    beta_w : scalar
         fraction scale for the water fraction likelihood term
-    Tpmp: array
+    Tpmp : array
         pressure melting point at each pixel (n_features,)
-    Eb_mean: array
+    Eb_mean : array
         mean of Eb in the training data for reverse standardization (n_features,)
-    Eb_std: array
+    Eb_std : array
         std of Eb in the training data for reverse standardization (n_features,)
-    dw: array
+    dw : array
         fractional area of thawed base at each pixel (n_features,)
-    df: array
+    df : array
         fractional area of frozen base at each pixel (n_features,)
-    Eb_epsilon: scalar
+    Eb_epsilon : scalar
         small value added to std for relaxation method in reverse standardization
           to avoid numerical issues (only to be consistent with pre-processing)
 
@@ -430,27 +432,27 @@ def log_posterior_gradient(
     
     Here we use Torch AD for the two likelihood terms and use the analytical gradient for the log prior term
 
-    Parameters:
-    -------
-    Eb_star: array
+    Parameters
+    ----------
+    Eb_star : array
         basal enthalpy field in the latent space (n_latent_features,)
-    V: array
+    V : array
         right singular vectors from PCA (n_features, n_latent_feature)
-    gmm: GaussianMixture
+    gmm : GaussianMixture
         trained GMM model
-    Tpmp: array
+    Tpmp : array
         pressure melting point at each pixel (n_features,)
-    Eb_mean: array
+    Eb_mean : array
         mean of Eb in the training data for reverse standardization (n_features,)
-    Eb_std: array
+    Eb_std : array
         std of Eb in the training data for reverse standardization (n_features,)
-    dw: array
+    dw : array
         fractional area of thawed base at each pixel (n_features,)
-    df: array
+    df : array
         fractional area of frozen base at each pixel (n_features,)
-    beta: scalar
+    beta : scalar
         temperature scale (K) for the exponential parameterization
-    beta_w: scalar
+    beta_w : scalar
         fraction scale for the water fraction likelihood term
     """
     if isinstance(V, np.ndarray):
@@ -523,13 +525,13 @@ def log_prior_gmm_hessian(Eb, gmm):
     
     H[log p(x)] = sum_k r_k(-Sigma_k^{-1} + g_k g_k^T) - (sum_k r_k g_k)(sum_k r_k g_k)^T
     
-    Parameters:
-    -----------
+    Parameters
+    ----------
     Eb : np.ndarray, shape (n_features,)
     gmm : trained GMM object
     
-    Returns:
-    --------
+    Returns
+    -------
     hessian : np.ndarray, shape (n_features, n_features)
     """
     n_features    = Eb.shape[0]
@@ -630,38 +632,38 @@ def finite_difference_check(
     """  
     Perform finite difference check for the log posterior gradient.
 
-    Parameters:
-    -------
-    Eb_star_gp: array
+    Parameters
+    ----------
+    Eb_star_gp : array
         basal enthalpy field in the latent space for the Gaussian process (n_gp_latent_features,)
-    Eb_star_gmm: array
+    Eb_star_gmm : array
         basal enthalpy field in the latent space for the Gaussian mixture model (n_gmm_latent_features,)
-    V: array
+    V : array
         right singular vectors from PCA (n_features, n_latent_feature)
-    gmm: GaussianMixture
+    gmm : GaussianMixture
         trained GMM model
-    Tpmp: array
+    Tpmp : array
         pressure melting point at each pixel (n_features,)
-    Eb_mean: array
+    Eb_mean : array
         mean of Eb in the training data for reverse standardization (n_features,)
-    Eb_std: array
+    Eb_std : array
         std of Eb in the training data for reverse standardization (n_features,)
-    dw: array
+    dw : array
         fractional area of thawed base at each pixel (n_features,)
-    df: array
+    df : array
         fractional area of frozen base at each pixel (n_features,)
-    beta: scalar
+    beta : scalar
         temperature scale (K) for the exponential parameterization
-    beta_w: scalar
+    beta_w : scalar
         fraction scale for the water fraction likelihood term
-    Eb_epsilon: scalar
+    Eb_epsilon : scalar
         small value added to std for relaxation method in reverse standardization
-    epsilon: scalar
+    epsilon : scalar
         small perturbation for finite difference
 
-    Returns:
+    Returns
     -------
-    finite_diff_grad: array
+    finite_diff_grad : array
         Gradient computed using finite difference approximation
     """
     total_latent_dim = len(Eb_star_gp) + len(Eb_star_gmm)

@@ -112,15 +112,15 @@ class model:
         
         Parameters
         ----------
-        X: ndarray of shape (nx, ny, n_channel, n_features)
+        X : ndarray of shape (nx, ny, n_channel, n_features)
             The input features. Assuming input data are 2D data ensemble. 
-        Y: ndarray of shape (nx, ny, n_channel, n_features)
+        Y : ndarray of shape (nx, ny, n_channel, n_features)
             The output features.
-        domain_mask: ndarray of shape (nx, ny, n_channel, n_features), optional
+        domain_mask : ndarray of shape (nx, ny, n_channel, n_features), optional
             Boolean mask indicating the valid data point in the simulation domain (continuous).
-        flight_mask: ndarray of shape (nx, ny, n_channel, n_features), optional
+        flight_mask : ndarray of shape (nx, ny, n_channel, n_features), optional
             Boolean mask indicating the valid data point in a flight domain (discrete flight tracks).
-        show_plot: bool, optional
+        show_plot : bool, optional
             Whether to show the plot of the data.
         """
         self.nx, self.ny = X.shape[0], X.shape[1]
@@ -216,17 +216,17 @@ class model:
         
         Parameters
         ----------
-        X_train: ndarray of shape (n_samples_train, n_features)
+        X_train : ndarray of shape (n_samples_train, n_features)
             The training data in the original space.
-        Y_train: ndarray of shape (n_samples_train, n_targets)
+        Y_train : ndarray of shape (n_samples_train, n_targets)
             The training target data in the original space.
-        X_validation: ndarray of shape (n_samples_validation, n_features)
+        X_validation : ndarray of shape (n_samples_validation, n_features)
             The validation data in the original space.
-        Y_validation: ndarray of shape (n_samples_validation, n_targets)
+        Y_validation : ndarray of shape (n_samples_validation, n_targets)
             The validation target data in the original space.
-        X_test: ndarray of shape (n_samples_test, n_features)
+        X_test : ndarray of shape (n_samples_test, n_features)
             The test data in the original space.
-        Y_test: ndarray of shape (n_samples_test, n_targets)
+        Y_test : ndarray of shape (n_samples_test, n_targets)
             The test target data in the original space.
         """
         # Apply fitted PCA on the whole data set to 
@@ -422,9 +422,9 @@ class model:
         
         Parameters
         ----------
-        n_component_x: int
+        n_component_x : int
             The number of principal components to compute for X.
-        n_component_y: int
+        n_component_y : int
             The number of principal components to compute for Y.
         """
         pca_x = PCA(n_components=n_component_x)
@@ -467,11 +467,11 @@ class model:
         
         Parameters
         ----------
-        train_ratio: float
+        train_ratio : float
             The ratio of the training set.
-        validation_ratio: float
+        validation_ratio : float
             The ratio of the validation set.
-        test_ratio: float
+        test_ratio : float
             The ratio of the test set.
         """
         assert train_ratio + validation_ratio + test_ratio == 1.0, "The sum of the ratios must be 1."
@@ -504,7 +504,7 @@ class model:
 
         Parameters
         ----------
-        n_components: int
+        n_components : int
             The number of components for the Gaussian Mixture Model.
         """
         gmm = GMM(n_components=n_components, random_state=self.random_state)
@@ -522,20 +522,21 @@ class model:
     def derive_prior(self, sigma_obs=0.1, lambda1=1, lambda2=1, show_plot=True):
         """
         Derive the prior P(X) -- under Y_obs -- from the joint P(X,Y)
-        This involves two steps:
-            1. Finding the optimal Y in the latent space -> the mean (mu_obs_latent)
-            2. Use the residue projected the PCA space along with variance from sim. ensemble
-               to construct a covariance matrix as sigma_obs_latent   
-            3. Then pushforward, \int P(X|Y) P(Y_obs) dY, which is analytical due to 
-               (i) Gaussianity and (ii) Linear operation of PCA
+        This involves three steps:
+
+        1. Finding the optimal Y in the latent space -> the mean (mu_obs_latent)
+        2. Use the residue projected the PCA space along with variance from sim. ensemble
+           to construct a covariance matrix as sigma_obs_latent
+        3. Then pushforward, ``\int P(X|Y) P(Y_obs) dY``, which is analytical due to
+           (i) Gaussianity and (ii) linear operation of PCA
         
         Parameters
         ----------
-        sigma_obs: float
+        sigma_obs : float
             The observational uncertainty (std) in the standardized space
-        lambda1: float
+        lambda1 : float
             weight for data residual term in the covariance estimation
-        lambda2: float
+        lambda2 : float
             weight for Y variance from simulation in the covariance estimation
         """
         # find mean and covariance
@@ -672,7 +673,7 @@ class model:
 
         Parameters 
         ----------
-            sigma_obs: float
+            sigma_obs : float
                 The observational uncertainty (std) in the standardized space
 
         """
@@ -681,15 +682,15 @@ class model:
             
             Parameters
             ----------
-            z: ndarray of shape (n_feature_latent,)
+            z : ndarray of shape (n_feature_latent,)
                 The latent variable
-            Y_obs: ndarray of shape (n_feature_obs,)
+            Y_obs : ndarray of shape (n_feature_obs,)
                 The observed variable
-            V: ndarray of shape (n_feature_latent, n_feature_obs)
+            V : ndarray of shape (n_feature_latent, n_feature_obs)
                 The PCA components for Y
-            sigma_obs: float
+            sigma_obs : float
                 The observational uncertainty (std) in the standardized space
-            ndim: int
+            ndim : int
                 The number of observed pixels (i.e. sum of the flight mask)
             """
             # z_orig = scaler.inverse_transform(z_scaled.reshape(1, -1)).flatten()
@@ -1035,17 +1036,17 @@ class model:
 
         parameters
         ----------
-        num_chains: int
+        num_chains : int
             Number of independent exploratory chains, started from
             overdispersed initializations around the MAP.
-        init_jitter: float
+        init_jitter : float
             Std of the Gaussian perturbation (in z-space units) applied to
             the MAP to initialize chains 2..num_chains. Chain 1 always starts
             exactly at the MAP. Scale this to the expected posterior width;
             too small and chains can't discover separated modes.
-        explore_samples: int
+        explore_samples : int
             Post-warmup samples PER CHAIN. Total pool = num_chains * explore_samples.
-        max_modes: int
+        max_modes : int
             Upper bound on mixture components tried during mode detection.
         """
         from sklearn.mixture import GaussianMixture
@@ -1217,16 +1218,16 @@ class model:
 
         parameters
         ----------
-        warmup_steps: int
+        warmup_steps : int
             Number of warmup steps for each NUTS chain.
-        num_samples: int
+        num_samples : int
             Number of samples to collect per mode before combining.
-        weight_method: str
+        weight_method : str
             'occupancy' (default): mode weights = fraction of exploratory samples
             in each basin (estimates probability MASS).
             'laplace': mode weights from Laplace approximation,
             log w_k = -U(z_k*) - 0.5 * log|H_k| (height x volume correction).
-        savename: str or None
+        savename : str or None
             If provided, path of the output file.
         """
         import os
@@ -1507,7 +1508,7 @@ class model:
 
         Parameters
         ----------
-        slicing: int
+        slicing : int
             The number of initial samples to discard as "wandering phase" before the chain stabilizes
         """
         samples_tensor = torch.tensor(self.post_samples).unsqueeze(0) 
@@ -1556,11 +1557,11 @@ class model:
 
         Parameters
         ----------
-        beta: float
+        beta : float
             The inverse temperature parameter used in the posterior sampling. Should match the beta used in explore_posterior() and derive_posterior() to ensure consistency.
-        n_samples: int
+        n_samples : int
             The number of posterior samples to draw for generating predictions. More samples can provide a better estimate of the predictive distribution but will require more computation time.
-        loading: bool
+        loading : bool
             Whether to load pre-computed HMC samples from disk. If False, it will use the samples stored in self._combined_z_samples, which should have been set by a previous call toderive_posterior() with loading=True. Set to False if you want to use the samples already
             in memory without reloading from disk.
 
@@ -1885,9 +1886,9 @@ class model:
 
         Parameters
         ----------
-        n_component_x: int
+        n_component_x : int
             The number of principal components to compute for X.
-        n_component_y: int
+        n_component_y : int
             The number of principal components to compute for Y.
         """
         pca_x = PCA(n_components=n_component_x)
@@ -1985,7 +1986,7 @@ class model:
 
         Parameters
         ----------
-        T: 2D array (nx*ny, )
+        T : 2D array (nx*ny, )
             Basal temperature field in the original space
         """
         epsilon = 0.5 * beta

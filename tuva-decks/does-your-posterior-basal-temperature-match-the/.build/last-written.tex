@@ -1,0 +1,18 @@
+% A Tuva deck. A slide below a "% tuva:artifact=" line is linked to its artifact; the line is safe to leave.
+\documentclass[aspectratio=169]{beamer}
+\usetheme{tuva}
+\usepackage{booktabs,amsmath,amssymb,siunitx,bm,gensymb}
+\title{Does your posterior basal temperature match the WAIS Divide borehole?}
+\date{\today}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+% tuva:artifact=49fc4946-3255-4537-b6c5-8646b6098bb1 (links this slide to its source; safe to leave)
+\begin{frame}[shrink]{It can't be tested at the borehole: WAIS Divide falls just outside your valid mask. The nearest posterior pixels (30 to 50 km away) are 3 to 12 K below melting, which fits your frozen-base label.}
+  \begin{figure}
+    \centering
+    \includegraphics[width=\linewidth,height=0.7\textheight,keepaspectratio]{figures/49fc4946.png}
+    \caption{WAIS Divide maps to a NaN pixel at the domain's east edge, and no valid posterior pixel lies within 30 km of it.}
+  \end{figure}
+\end{frame}
+\end{document}

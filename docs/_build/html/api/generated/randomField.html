@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>randomField &#8212; Pi-BASS 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=3b47c8d5" />
+    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Probability and validation" href="../group2.html" />
+    <link rel="prev" title="observationOperator" href="observationOperator.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Pi-BASS</a></h1>
+
+
+
+<p class="blurb">Basal thermal state inference for ice sheets</p>
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../petermann.html">Petermann Glacier drainage basin demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Synthetic quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../input_contract.html">Input data and grid conventions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../group0.html">Core inference path</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../group1.html">Physics and observation operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group2.html">Probability and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group3.html">Sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group4.html">Utilities and plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group5.html">Thermal solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group6.html">Simulation, model comparisons and regression</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">API reference</a><ul>
+  <li><a href="../group1.html">Physics and observation operators</a><ul>
+      <li>Previous: <a href="observationOperator.html" title="previous chapter">observationOperator</a></li>
+      <li>Next: <a href="../group2.html" title="next chapter">Probability and validation</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-randomField">
+<span id="randomfield"></span><h1>randomField<a class="headerlink" href="#module-randomField" title="Link to this heading">¶</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="randomField.grid_laplacian">
+<span class="sig-prename descclassname"><span class="pre">randomField.</span></span><span class="sig-name descname"><span class="pre">grid_laplacian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#randomField.grid_laplacian" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="randomField.eigen_laplacian">
+<span class="sig-prename descclassname"><span class="pre">randomField.</span></span><span class="sig-name descname"><span class="pre">eigen_laplacian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#randomField.eigen_laplacian" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="randomField.sample_graph_matern">
+<span class="sig-prename descclassname"><span class="pre">randomField.</span></span><span class="sig-name descname"><span class="pre">sample_graph_matern</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eigenvalues</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eigenvectors</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimension</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_constant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#randomField.sample_graph_matern" title="Link to this definition">¶</a></dt>
+<dd><p>Generate truncated graph-Matern samples using Laplacian eigenpairs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>eigenvalues</strong> (<em>(</em><em>k</em><em>,</em><em>) </em><em>ndarray</em>) – Laplacian eigenvalues.</p></li>
+<li><p><strong>eigenvectors</strong> (<em>(</em><em>n_active</em><em>, </em><em>k</em><em>) </em><em>ndarray</em>) – Corresponding orthonormal eigenvectors.</p></li>
+<li><p><strong>sigma</strong> (<em>float</em>) – Target average marginal standard deviation.</p></li>
+<li><p><strong>nu</strong> (<em>float</em>) – Matern smoothness.</p></li>
+<li><p><strong>rho</strong> (<em>float</em>) – Approximate practical range, in units consistent with the Laplacian.
+With an unscaled grid Laplacian, this is approximately in grid cells.</p></li>
+<li><p><strong>dimension</strong> (<em>int</em>) – Spatial dimension. Use 2 for a two-dimensional grid.</p></li>
+<li><p><strong>n_samples</strong> (<em>int</em>) – Number of independent fields.</p></li>
+<li><p><strong>remove_constant</strong> (<em>bool</em>) – If True, remove zero/near-zero Laplacian modes.</p></li>
+<li><p><strong>rng</strong> (<em>np.random.Generator</em><em> or </em><em>None</em>) – Random-number generator.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>samples</strong> (<em>(n_active, n_samples) ndarray</em>) – Random-field samples on active nodes.</p></li>
+<li><p><strong>spectral_variance</strong> (<em>(k_used,) ndarray</em>) – Variance assigned to each retained Laplacian mode.</p></li>
+<li><p><strong>retained</strong> (<em>(k,) boolean ndarray</em>) – Indicator for retained modes.</p></li>
+<li><p><strong>raw_variance</strong> (<em>(k_used,) ndarray</em>) – Unnormalized Matern spectral variances for each retained mode.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="randomField.discrepancy_basis">
+<span class="sig-prename descclassname"><span class="pre">randomField.</span></span><span class="sig-name descname"><span class="pre">discrepancy_basis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plotting</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#randomField.discrepancy_basis" title="Link to this definition">¶</a></dt>
+<dd><p>Create basis function built on Matern kernel Gaussian Process and
+the basis are orthogonal to the columns of V (i.e. PCA basis from simulation)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mask</strong> (<em>(</em><em>n</em><em>,</em><em>) </em><em>boolean ndarray</em>) – Boolean array indicating active nodes.</p></li>
+<li><p><strong>hx</strong> (<em>float</em>) – Grid spacing in the x direction.</p></li>
+<li><p><strong>hy</strong> (<em>float</em>) – Grid spacing in the y direction.</p></li>
+<li><p><strong>n_mode</strong> (<em>int</em>) – Number of discrepancy basis functions to generate.</p></li>
+<li><p><strong>V</strong> (<em>(</em><em>n</em><em>, </em><em>k</em><em>) </em><em>ndarray</em>) – Matrix whose columns span the subspace to project away from.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>U_F</strong> (<em>(n, n_mode) ndarray</em>) – Orthonormal basis for the discrepancy subspace.</p></li>
+<li><p><strong>S_F</strong> (<em>(n_mode,) ndarray</em>) – Singular values corresponding to the basis vectors.</p></li>
+<li><p><strong>VT_F</strong> (<em>(n_mode, m) ndarray</em>) – Right singular vectors of the projected basis.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="randomField.generate_random_field">
+<span class="sig-prename descclassname"><span class="pre">randomField.</span></span><span class="sig-name descname"><span class="pre">generate_random_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">U</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#randomField.generate_random_field" title="Link to this definition">¶</a></dt>
+<dd><p>Generate random fields from eigenvectors and singular values</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma</strong> (<em>float</em>) – Amplitude pre-factor.</p></li>
+<li><p><strong>U</strong> (<em>(</em><em>n</em><em>, </em><em>n_mode</em><em>) </em><em>ndarray</em>) – Orthonormal basis for the discrepancy subspace.</p></li>
+<li><p><strong>S</strong> (<em>(</em><em>n_mode</em><em>,</em><em>) </em><em>ndarray</em>) – Singular values corresponding to the basis vectors.</p></li>
+<li><p><strong>n</strong> (<em>int</em>) – Number of random fields to generate.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>fields</strong> (<em>(n, n_mode) ndarray</em>) – Generated random fields.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Donglai Yang.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../../_sources/api/generated/randomField.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

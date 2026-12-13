@@ -1,0 +1,885 @@
+--- a/src/amortization.py	2026-07-14 17:37:11.588672838 -0400
++++ b/src/amortization.py	2026-12-13 17:11:21.604193459 -0500
+@@ -235,18 +235,18 @@
+     PCA is necessary since variance/std is not a linear operation
+     We need to do the std computation in the data space, not in the latent space
+ 
+-    Parameters:
++    Parameters
+     ----------
+-    gmm: GMM model object
+-    index: array-like, shape (n_new_features,)
++    gmm : GMM model object
++    index : array-like, shape (n_new_features,)
+         Indices of dimensions to condition on.
+-    condition_val: array, shape (n_new_features, n_samples)
++    condition_val : array, shape (n_new_features, n_samples)
+         Values of the features to condition on. Each column is a sample.
+-    mean_data: array, shape (n_data_space_features,)
++    mean_data : array, shape (n_data_space_features,)
+         Mean of the data in the original data space.
+-    pca: PCA object
++    pca : PCA object
+ 
+-    sample_size: int
++    sample_size : int
+         Number of samples to draw from the conditional distribution for each condition_val sample.
+     """
+     Y_n_samples = condition_val.shape[1]
+@@ -279,18 +279,14 @@
+     return np.sqrt(total_var)
+ 
+ def pushforward(md, mean, covariance, mean_p, covariance_p, i_in, i_out):
+-    """    
+-    Pushforward a gaussian distribution through a conditional distribution:
+-    i.e.: 
+-    \int p(x|y) p(z) dz
+-    where p(z) ~ N(mean_mi, covariance_mi)
+-          p(x|y) ~ N(mean_ma, covariance_ma)
+-    
+-    Theory:
+-    if p(x|y) = N(y|Ay + b, cov_ma)
+-       p(z)   = N(z|mu, cov_mi)
+-    therefore:
+-    \int p(x|y) p(z) dz = N(x| A*mu + b, cov_ma + A@cov_mi@A.T)
++    r"""
++    Pushforward a Gaussian distribution through a conditional distribution,
++    i.e. :math:`\int p(x|y) p(z) dz`, where :math:`p(z) \sim N(\mathrm{mean\_mi}, \mathrm{cov\_mi})`
++    and :math:`p(x|y) \sim N(\mathrm{mean\_ma}, \mathrm{cov\_ma})`.
++
++    Theory: if :math:`p(x|y) = N(Ay + b, \mathrm{cov\_ma})` and
++    :math:`p(z) = N(\mu, \mathrm{cov\_mi})`, then
++    :math:`\int p(x|y) p(z) dz = N(A\mu + b, \mathrm{cov\_ma} + A\,\mathrm{cov\_mi}\,A^T)`.
+ 
+     Parameters
+     ----------
+@@ -303,10 +299,10 @@
+     covariance : array, shape (n_features, n_features)
+         Covariance of MVN
+ 
+-    mean_p: array, shape (n_features_in,)
++    mean_p : array, shape (n_features_in,)
+         Mean of the MVN to be pushed
+     
+-    covariance_p: array, shape (n_features_in, n_features_in)
++    covariance_p : array, shape (n_features_in, n_features_in)
+         Covariance of the MVN to be pushed
+ 
+     i_out : array, shape (n_features_out,)
+@@ -333,32 +329,33 @@
+                random_state=md.random_state)
+ 
+ def propagate_uncertainty(mean_p, covariance_p, gmr_md, indices, X):
+-    """  
++    r"""
+     Propagate the observational uncertainty P(y_obs) through the learned distribution of P(x|y) marginalized from P(x,y)
+     using the pushforward operation
+-    i.e.: 
+-    \int p(x|y) p(y_obs) dy_obs = \int p(x,y)/p(y) p(y_obs) dy_obs
+-    where p(y_obs) ~ N(mean_mi, covariance_mi)
+-          p(x|y) ~ N(mean_ma, covariance_ma)
++    i.e.::
++
++        \int p(x|y) p(y_obs) dy_obs = \int p(x,y)/p(y) p(y_obs) dy_obs
++        where p(y_obs) ~ N(mean_mi, covariance_mi)
++              p(x|y) ~ N(mean_ma, covariance_ma)
+ 
+ 
+     Notation: ma stands for major, mi stands for minor. However this is just to distinguish the two distributions.
+ 
+     Parameters
+     ----------
+-    mean_p: array, shape (n_features_in,)
++    mean_p : array, shape (n_features_in,)
+         Mean of the MVN to be pushed (observational uncertainty)
+-    covariance_p: array, shape (n_features_in, n_features_in)
++    covariance_p : array, shape (n_features_in, n_features_in)
+         Covariance of the MVN to be pushed (observational uncertainty)
+-    gmr_md: GMM model object
++    gmr_md : GMM model object
+         The Gaussian mixture model which learned P(x,y)
+-    indices: array-like, shape (n_new_features,)
++    indices : array-like, shape (n_new_features,)
+         Indices of dimensions to condition on.
+     X : array, shape (n_samples, n_features_in)
+         Inputs to the major MVN
+ 
+     Returns
+-    -----------
++    -------
+     GMM model class
+     """
+     print("conditioned indices are: ", indices)
+--- a/src/probability.py	2026-10-29 11:27:02.653405611 -0400
++++ b/src/probability.py	2026-12-13 17:11:27.678456734 -0500
+@@ -122,18 +122,18 @@
+ 
+     L1 = (1/beta) * \Sum_i^N delta_T * dw
+ 
+-    Parameters:
+-    -------
+-    beta: scalar
++    Parameters
++    ----------
++    beta : scalar
+         temperature scale (K) for the exponential parameterization
+-    delta_T: array
++    delta_T : array
+         degree to pressure melting point
+-    dw: array
++    dw : array
+         area of thawed base at each pixel
+ 
+-    Returns:
++    Returns
+     -------
+-    L1: scalar
++    L1 : scalar
+         log likelihood 1 value
+     """
+     # shape check first
+@@ -146,18 +146,18 @@
+ 
+     L2 = (1/beta) * \Sum_i^N delta_T * df
+ 
+-    Parameters:
+-    -------
+-    beta: scalar
++    Parameters
++    ----------
++    beta : scalar
+         temperature scale (K) for the exponential parameterization
+-    delta_T: array
++    delta_T : array
+         degree to pressure melting point
+-    df: array
++    df : array
+         area of frozen base at each pixel
+ 
+-    Returns:
++    Returns
+     -------
+-    L2: scalar
++    L2 : scalar
+         log likelihood 2 value
+     """
+     shape_check(delta_T, df)
+@@ -170,13 +170,13 @@
+ 
+     L3 = \Sum_i^N log(1/ (1 + exp(1/beta * (wf - wf_threshold))) + eps)  
+ 
+-    Parameters:
+-    -------
+-    beta_w: scalar
++    Parameters
++    ----------
++    beta_w : scalar
+         fraction scale for the water fraction likelihood term
+-    eps: scalar
++    eps : scalar
+         small value to avoid numerical issues in the likelihood computation
+-    wf_threshold: scalar
++    wf_threshold : scalar
+         water fraction threshold above which we assign low likelihood (e.g., 0.02 for 2% water fraction)
+     """
+     wf = enthalpy_to_water_fraction(Eb, Tpmp)
+@@ -187,14 +187,14 @@
+     Compute the log prior probability of the basal enthalpy field under the GP model.
+     The prior is a multivariate standard normal distribution, \mathcal{N} \sim \mathcal{N}(0, I)
+ 
+-    Parameters:
+-    -------
+-    xi: array
++    Parameters
++    ----------
++    xi : array
+         latent variable vector (n_features,)
+ 
+-    Returns:
++    Returns
+     -------
+-    L_gp: scalar
++    L_gp : scalar
+         log prior probability under the GP model
+     """
+     return -0.5 * torch.sum(xi**2)
+@@ -203,11 +203,11 @@
+     """   
+     Compute the log prior probability of the basal enthalpy field under the GMM model.
+ 
+-    Parameters:
+-    -------
+-    Eb: array
++    Parameters
++    ----------
++    Eb : array
+         basal enthalpy field (n_features,)
+-    gmm: GaussianMixture
++    gmm : GaussianMixture
+         trained GMM model representing the prior distribution over basal enthalpy fields
+     """
+ 
+@@ -217,14 +217,14 @@
+     """
+     Compute the gradient of the log prior probability with respect to xi under the GP model.
+ 
+-    Parameters:
+-    -----------
+-    xi: array, shape (n_features,)
++    Parameters
++    ----------
++    xi : array, shape (n_features,)
+         latent variable vector
+ 
+-    Returns:
+-    --------
+-    grad: array, shape (n_features,)
++    Returns
++    -------
++    grad : array, shape (n_features,)
+         Gradient of log p(xi) with respect to xi
+     """
+     return -xi
+@@ -237,16 +237,16 @@
+     Gradient: nabla log p(x) = [sum_k r_k * nabla log N_k(x)] 
+     where r_k is the responsibility (posterior weight) of component k
+     
+-    Parameters:
+-    -----------
+-    Eb: array, shape (n_features,)
++    Parameters
++    ----------
++    Eb : array, shape (n_features,)
+         Input vector (e.g., basal enthalpy field)
+-    gmm: GMM object
++    gmm : GMM object
+         Trained GMM model
+     
+-    Returns:
+-    --------
+-    grad: array, shape (n_features,)
++    Returns
++    -------
++    grad : array, shape (n_features,)
+         Gradient of log p(Eb) with respect to Eb
+     """
+ 
+@@ -309,40 +309,42 @@
+         Eb_epsilon, 
+         verbose = False
+     ):
+-    """   
+-    Compute the log posterior probability 
+-    
+-    log p(Eb | evidence) \propto likelihood(thawed_evidence | Eb) + likelihood(frozen_evidence | Eb) + log_prior(Eb)
+-    leads to negative log posterior for minimization
+-    - log p(Eb | evidence) =  (1/beta) * delta_T * dw
+-                              -\Sum_i^N log(1+(eps-1)*exp(-1/beta*delta_T)) * df
+-                              - log P(Eb)
++    r"""
++    Compute the log posterior probability.
+ 
+-    Parameters:
+-    -------
+-    Eb_star_gp: array
++    ``log p(Eb | evidence)`` is proportional to
++    ``likelihood(thawed_evidence | Eb) + likelihood(frozen_evidence | Eb) + log_prior(Eb)``,
++    which leads to the negative log posterior for minimization::
++
++        - log p(Eb | evidence) =  (1/beta) * delta_T * dw
++                                  -\Sum_i^N log(1+(eps-1)*exp(-1/beta*delta_T)) * df
++                                  - log P(Eb)
++
++    Parameters
++    ----------
++    Eb_star_gp : array
+         latent enthalpy at base in the reduced space for the GP prior (n_feature_latent,)
+-    Eb_star_gmm: array
++    Eb_star_gmm : array
+         latent enthalpy at base in the reduced space for the GMM prior (n_feature_discrepancy,)
+-    V: array
++    V : array
+         right singular vectors from PCA (n_features, n_feature_latent)
+-    gmm: GaussianMixture
++    gmm : GaussianMixture
+         trained GMM model representing the prior distribution over basal enthalpy fields
+-    beta: scalar
++    beta : scalar
+         temperature scale (K) for the exponential parameterization
+-    beta_w: scalar
++    beta_w : scalar
+         fraction scale for the water fraction likelihood term
+-    Tpmp: array
++    Tpmp : array
+         pressure melting point at each pixel (n_features,)
+-    Eb_mean: array
++    Eb_mean : array
+         mean of Eb in the training data for reverse standardization (n_features,)
+-    Eb_std: array
++    Eb_std : array
+         std of Eb in the training data for reverse standardization (n_features,)
+-    dw: array
++    dw : array
+         fractional area of thawed base at each pixel (n_features,)
+-    df: array
++    df : array
+         fractional area of frozen base at each pixel (n_features,)
+-    Eb_epsilon: scalar
++    Eb_epsilon : scalar
+         small value added to std for relaxation method in reverse standardization
+           to avoid numerical issues (only to be consistent with pre-processing)
+ 
+@@ -430,27 +432,27 @@
+     
+     Here we use Torch AD for the two likelihood terms and use the analytical gradient for the log prior term
+ 
+-    Parameters:
+-    -------
+-    Eb_star: array
++    Parameters
++    ----------
++    Eb_star : array
+         basal enthalpy field in the latent space (n_latent_features,)
+-    V: array
++    V : array
+         right singular vectors from PCA (n_features, n_latent_feature)
+-    gmm: GaussianMixture
++    gmm : GaussianMixture
+         trained GMM model
+-    Tpmp: array
++    Tpmp : array
+         pressure melting point at each pixel (n_features,)
+-    Eb_mean: array
++    Eb_mean : array
+         mean of Eb in the training data for reverse standardization (n_features,)
+-    Eb_std: array
++    Eb_std : array
+         std of Eb in the training data for reverse standardization (n_features,)
+-    dw: array
++    dw : array
+         fractional area of thawed base at each pixel (n_features,)
+-    df: array
++    df : array
+         fractional area of frozen base at each pixel (n_features,)
+-    beta: scalar
++    beta : scalar
+         temperature scale (K) for the exponential parameterization
+-    beta_w: scalar
++    beta_w : scalar
+         fraction scale for the water fraction likelihood term
+     """
+     if isinstance(V, np.ndarray):
+@@ -523,13 +525,13 @@
+     
+     H[log p(x)] = sum_k r_k(-Sigma_k^{-1} + g_k g_k^T) - (sum_k r_k g_k)(sum_k r_k g_k)^T
+     
+-    Parameters:
+-    -----------
++    Parameters
++    ----------
+     Eb : np.ndarray, shape (n_features,)
+     gmm : trained GMM object
+     
+-    Returns:
+-    --------
++    Returns
++    -------
+     hessian : np.ndarray, shape (n_features, n_features)
+     """
+     n_features    = Eb.shape[0]
+@@ -630,38 +632,38 @@
+     """  
+     Perform finite difference check for the log posterior gradient.
+ 
+-    Parameters:
+-    -------
+-    Eb_star_gp: array
++    Parameters
++    ----------
++    Eb_star_gp : array
+         basal enthalpy field in the latent space for the Gaussian process (n_gp_latent_features,)
+-    Eb_star_gmm: array
++    Eb_star_gmm : array
+         basal enthalpy field in the latent space for the Gaussian mixture model (n_gmm_latent_features,)
+-    V: array
++    V : array
+         right singular vectors from PCA (n_features, n_latent_feature)
+-    gmm: GaussianMixture
++    gmm : GaussianMixture
+         trained GMM model
+-    Tpmp: array
++    Tpmp : array
+         pressure melting point at each pixel (n_features,)
+-    Eb_mean: array
++    Eb_mean : array
+         mean of Eb in the training data for reverse standardization (n_features,)
+-    Eb_std: array
++    Eb_std : array
+         std of Eb in the training data for reverse standardization (n_features,)
+-    dw: array
++    dw : array
+         fractional area of thawed base at each pixel (n_features,)
+-    df: array
++    df : array
+         fractional area of frozen base at each pixel (n_features,)
+-    beta: scalar
++    beta : scalar
+         temperature scale (K) for the exponential parameterization
+-    beta_w: scalar
++    beta_w : scalar
+         fraction scale for the water fraction likelihood term
+-    Eb_epsilon: scalar
++    Eb_epsilon : scalar
+         small value added to std for relaxation method in reverse standardization
+-    epsilon: scalar
++    epsilon : scalar
+         small perturbation for finite difference
+ 
+-    Returns:
++    Returns
+     -------
+-    finite_diff_grad: array
++    finite_diff_grad : array
+         Gradient computed using finite difference approximation
+     """
+     total_latent_dim = len(Eb_star_gp) + len(Eb_star_gmm)
+--- a/src/utilities.py	2026-10-16 10:38:33.447099872 -0400
++++ b/src/utilities.py	2026-12-13 17:11:36.753895555 -0500
+@@ -15,14 +15,14 @@
+     """  
+     Check that all input arrays have the same shape.
+ 
+-    Parameters:
+-    -------
+-    *arrays: list of arrays
++    Parameters
++    ----------
++    \*arrays : list of arrays
+         list of arrays to check
+ 
+-    Raises:
+-    -------
+-    ValueError: if any two arrays have different shapes
++    Raises
++    ------
++    ValueError : if any two arrays have different shapes
+     """
+     shapes = [arr.shape for arr in arrays]
+     if len(set(shapes)) > 1:
+@@ -32,6 +32,7 @@
+     """
+     Checks that mean and std are compatible with X for broadcasting.
+     Allows:
++
+       - X shape (n_features,) or     with mean/std shape (n_features,)
+       - X shape (N, n_features)   with mean/std shape (n_features,)
+       - X shape (N, n_features)   with mean/std shape (N, n_features)
+@@ -415,16 +416,16 @@
+     """
+     Build a distance matrix
+ 
+-    Parameters:
+-    -------
+-    x: array, shape (n,)
++    Parameters
++    ----------
++    x : array, shape (n,)
+         1D array of x coordinates
+-    y: array, shape (n,)
++    y : array, shape (n,)
+         1D array of y coordinates
+ 
+-    Returns:
++    Returns
+     -------
+-    dist_mtx: array, shape (n, n)
++    dist_mtx : array, shape (n, n)
+         distance matrix where dist_mtx[i,j] is the distance between (x[i], y[i]) and (x[j], y[j])
+     
+     """
+@@ -442,9 +443,9 @@
+     Originally intended to find a weighting scheme for the evidence poitns
+     to reduce overcounting the closely spaced points
+ 
+-    Parameters:
+-    -------
+-    coord: list of arrays
++    Parameters
++    ----------
++    coord : list of arrays
+         list of coordinate arrays (e.g., [x, y]) for the evidence points
+     """
+     from scipy.stats import gaussian_kde
+@@ -466,18 +467,18 @@
+     """   
+     Build a decorrelation weight matrix based covariance (similarity measure)
+ 
+-    Parameters:
+-    -------
+-    X_vec: array, shape (n_samples, n_features)
++    Parameters
++    ----------
++    X_vec : array, shape (n_samples, n_features)
+         Input data vectors
+-    combined_idx: array, shape (n_samples,)
++    combined_idx : array, shape (n_samples,)
+         Indices of the combined data points
+ 
+-    Returns:
++    Returns
+     -------
+-    weight_mtx: array, shape (n_samples, n_samples)
++    weight_mtx : array, shape (n_samples, n_samples)
+         Decorrelation weight matrix
+-    sim_mtx: array, shape (n_samples, n_samples)
++    sim_mtx : array, shape (n_samples, n_samples)
+         Similarity matrix
+     """
+     def redundancy_weights(sim_mtx):
+@@ -511,22 +512,22 @@
+     """
+     Compute the low and high percentiles of the samples based on their log probabilities.
+ 
+-    Parameters:
+-    -------
+-    samples: array, shape (n_samples, n_features)
++    Parameters
++    ----------
++    samples : array, shape (n_samples, n_features)
+         MCMC samples
+-    log_probs: array, shape (n_samples,)
++    log_probs : array, shape (n_samples,)
+         Log probabilities of the samples
+-    low_percentile: float
++    low_percentile : float
+         Percentile for the lower bound (default: 5)
+-    high_percentile: float
++    high_percentile : float
+         Percentile for the upper bound (default: 95)
+ 
+-    Returns:
++    Returns
+     -------
+-    low_bound: array, shape (n_features,)
++    low_bound : array, shape (n_features,)
+         Low percentile bound of the samples
+-    high_bound: array, shape (n_features,)
++    high_bound : array, shape (n_features,)
+         High percentile bound of the samples
+     """
+     # Sort samples by log probability (ascending)
+--- a/src/hamiltonianMonteCarlo.py	2026-10-09 12:30:00.021376227 -0400
++++ b/src/hamiltonianMonteCarlo.py	2026-12-13 17:11:05.759710563 -0500
+@@ -8,6 +8,7 @@
+ 
+     @staticmethod
+     def forward(ctx, z_gp, z_gmm, posterior):
++        """Return the negative log posterior at ``(z_gp, z_gmm)`` as a scalar tensor."""
+         ctx.save_for_backward(z_gp, z_gmm)
+         ctx.posterior = posterior
+ 
+@@ -31,6 +32,7 @@
+ 
+     @staticmethod
+     def backward(ctx, grad_output):
++        """Return the gradient of the negative log posterior w.r.t. ``z_gp`` and ``z_gmm``."""
+         z_gp, z_gmm = ctx.saved_tensors
+         z_gp_np  = z_gp.detach().cpu().numpy()
+         z_gmm_np = z_gmm.detach().cpu().numpy()
+--- a/src/model.py	2026-11-04 15:43:18.947414294 -0500
++++ b/src/model.py	2026-12-13 17:11:21.604930173 -0500
+@@ -112,15 +112,15 @@
+         
+         Parameters
+         ----------
+-        X: ndarray of shape (nx, ny, n_channel, n_features)
++        X : ndarray of shape (nx, ny, n_channel, n_features)
+             The input features. Assuming input data are 2D data ensemble. 
+-        Y: ndarray of shape (nx, ny, n_channel, n_features)
++        Y : ndarray of shape (nx, ny, n_channel, n_features)
+             The output features.
+-        domain_mask: ndarray of shape (nx, ny, n_channel, n_features), optional
++        domain_mask : ndarray of shape (nx, ny, n_channel, n_features), optional
+             Boolean mask indicating the valid data point in the simulation domain (continuous).
+-        flight_mask: ndarray of shape (nx, ny, n_channel, n_features), optional
++        flight_mask : ndarray of shape (nx, ny, n_channel, n_features), optional
+             Boolean mask indicating the valid data point in a flight domain (discrete flight tracks).
+-        show_plot: bool, optional
++        show_plot : bool, optional
+             Whether to show the plot of the data.
+         """
+         self.nx, self.ny = X.shape[0], X.shape[1]
+@@ -216,17 +216,17 @@
+         
+         Parameters
+         ----------
+-        X_train: ndarray of shape (n_samples_train, n_features)
++        X_train : ndarray of shape (n_samples_train, n_features)
+             The training data in the original space.
+-        Y_train: ndarray of shape (n_samples_train, n_targets)
++        Y_train : ndarray of shape (n_samples_train, n_targets)
+             The training target data in the original space.
+-        X_validation: ndarray of shape (n_samples_validation, n_features)
++        X_validation : ndarray of shape (n_samples_validation, n_features)
+             The validation data in the original space.
+-        Y_validation: ndarray of shape (n_samples_validation, n_targets)
++        Y_validation : ndarray of shape (n_samples_validation, n_targets)
+             The validation target data in the original space.
+-        X_test: ndarray of shape (n_samples_test, n_features)
++        X_test : ndarray of shape (n_samples_test, n_features)
+             The test data in the original space.
+-        Y_test: ndarray of shape (n_samples_test, n_targets)
++        Y_test : ndarray of shape (n_samples_test, n_targets)
+             The test target data in the original space.
+         """
+         # Apply fitted PCA on the whole data set to 
+@@ -422,9 +422,9 @@
+         
+         Parameters
+         ----------
+-        n_component_x: int
++        n_component_x : int
+             The number of principal components to compute for X.
+-        n_component_y: int
++        n_component_y : int
+             The number of principal components to compute for Y.
+         """
+         pca_x = PCA(n_components=n_component_x)
+@@ -467,11 +467,11 @@
+         
+         Parameters
+         ----------
+-        train_ratio: float
++        train_ratio : float
+             The ratio of the training set.
+-        validation_ratio: float
++        validation_ratio : float
+             The ratio of the validation set.
+-        test_ratio: float
++        test_ratio : float
+             The ratio of the test set.
+         """
+         assert train_ratio + validation_ratio + test_ratio == 1.0, "The sum of the ratios must be 1."
+@@ -504,7 +504,7 @@
+ 
+         Parameters
+         ----------
+-        n_components: int
++        n_components : int
+             The number of components for the Gaussian Mixture Model.
+         """
+         gmm = GMM(n_components=n_components, random_state=self.random_state)
+@@ -522,20 +522,21 @@
+     def derive_prior(self, sigma_obs=0.1, lambda1=1, lambda2=1, show_plot=True):
+         """
+         Derive the prior P(X) -- under Y_obs -- from the joint P(X,Y)
+-        This involves two steps:
+-            1. Finding the optimal Y in the latent space -> the mean (mu_obs_latent)
+-            2. Use the residue projected the PCA space along with variance from sim. ensemble
+-               to construct a covariance matrix as sigma_obs_latent   
+-            3. Then pushforward, \int P(X|Y) P(Y_obs) dY, which is analytical due to 
+-               (i) Gaussianity and (ii) Linear operation of PCA
++        This involves three steps:
++
++        1. Finding the optimal Y in the latent space -> the mean (mu_obs_latent)
++        2. Use the residue projected the PCA space along with variance from sim. ensemble
++           to construct a covariance matrix as sigma_obs_latent
++        3. Then pushforward, ``\int P(X|Y) P(Y_obs) dY``, which is analytical due to
++           (i) Gaussianity and (ii) linear operation of PCA
+         
+         Parameters
+         ----------
+-        sigma_obs: float
++        sigma_obs : float
+             The observational uncertainty (std) in the standardized space
+-        lambda1: float
++        lambda1 : float
+             weight for data residual term in the covariance estimation
+-        lambda2: float
++        lambda2 : float
+             weight for Y variance from simulation in the covariance estimation
+         """
+         # find mean and covariance
+@@ -672,7 +673,7 @@
+ 
+         Parameters 
+         ----------
+-            sigma_obs: float
++            sigma_obs : float
+                 The observational uncertainty (std) in the standardized space
+ 
+         """
+@@ -681,15 +682,15 @@
+             
+             Parameters
+             ----------
+-            z: ndarray of shape (n_feature_latent,)
++            z : ndarray of shape (n_feature_latent,)
+                 The latent variable
+-            Y_obs: ndarray of shape (n_feature_obs,)
++            Y_obs : ndarray of shape (n_feature_obs,)
+                 The observed variable
+-            V: ndarray of shape (n_feature_latent, n_feature_obs)
++            V : ndarray of shape (n_feature_latent, n_feature_obs)
+                 The PCA components for Y
+-            sigma_obs: float
++            sigma_obs : float
+                 The observational uncertainty (std) in the standardized space
+-            ndim: int
++            ndim : int
+                 The number of observed pixels (i.e. sum of the flight mask)
+             """
+             # z_orig = scaler.inverse_transform(z_scaled.reshape(1, -1)).flatten()
+@@ -1035,17 +1036,17 @@
+ 
+         parameters
+         ----------
+-        num_chains: int
++        num_chains : int
+             Number of independent exploratory chains, started from
+             overdispersed initializations around the MAP.
+-        init_jitter: float
++        init_jitter : float
+             Std of the Gaussian perturbation (in z-space units) applied to
+             the MAP to initialize chains 2..num_chains. Chain 1 always starts
+             exactly at the MAP. Scale this to the expected posterior width;
+             too small and chains can't discover separated modes.
+-        explore_samples: int
++        explore_samples : int
+             Post-warmup samples PER CHAIN. Total pool = num_chains * explore_samples.
+-        max_modes: int
++        max_modes : int
+             Upper bound on mixture components tried during mode detection.
+         """
+         from sklearn.mixture import GaussianMixture
+@@ -1217,16 +1218,16 @@
+ 
+         parameters
+         ----------
+-        warmup_steps: int
++        warmup_steps : int
+             Number of warmup steps for each NUTS chain.
+-        num_samples: int
++        num_samples : int
+             Number of samples to collect per mode before combining.
+-        weight_method: str
++        weight_method : str
+             'occupancy' (default): mode weights = fraction of exploratory samples
+             in each basin (estimates probability MASS).
+             'laplace': mode weights from Laplace approximation,
+             log w_k = -U(z_k*) - 0.5 * log|H_k| (height x volume correction).
+-        savename: str or None
++        savename : str or None
+             If provided, path of the output file.
+         """
+         import os
+@@ -1507,7 +1508,7 @@
+ 
+         Parameters
+         ----------
+-        slicing: int
++        slicing : int
+             The number of initial samples to discard as "wandering phase" before the chain stabilizes
+         """
+         samples_tensor = torch.tensor(self.post_samples).unsqueeze(0) 
+@@ -1556,11 +1557,11 @@
+ 
+         Parameters
+         ----------
+-        beta: float
++        beta : float
+             The inverse temperature parameter used in the posterior sampling. Should match the beta used in explore_posterior() and derive_posterior() to ensure consistency.
+-        n_samples: int
++        n_samples : int
+             The number of posterior samples to draw for generating predictions. More samples can provide a better estimate of the predictive distribution but will require more computation time.
+-        loading: bool
++        loading : bool
+             Whether to load pre-computed HMC samples from disk. If False, it will use the samples stored in self._combined_z_samples, which should have been set by a previous call toderive_posterior() with loading=True. Set to False if you want to use the samples already
+             in memory without reloading from disk.
+ 
+@@ -1885,9 +1886,9 @@
+ 
+         Parameters
+         ----------
+-        n_component_x: int
++        n_component_x : int
+             The number of principal components to compute for X.
+-        n_component_y: int
++        n_component_y : int
+             The number of principal components to compute for Y.
+         """
+         pca_x = PCA(n_components=n_component_x)
+@@ -1985,7 +1986,7 @@
+ 
+         Parameters
+         ----------
+-        T: 2D array (nx*ny, )
++        T : 2D array (nx*ny, )
+             Basal temperature field in the original space
+         """
+         epsilon = 0.5 * beta
+--- a/src/plotting.py	2026-07-29 09:22:39.677586154 -0400
++++ b/src/plotting.py	2026-12-13 17:11:21.606040464 -0500
+@@ -68,11 +68,10 @@
+         data       : tuple of dict  — panels to plot (1, 2, or 3 entries)
+         background : dict           — hillshade shown in all subplots
+         layout     : str
+-            'row'        — original single-row layout (default)
+-            'main+stack' — one large panel left, two smaller stacked right
+-                        data[0] → large panel
+-                        data[1] → top-right small panel
+-                        data[2] → bottom-right small panel
++            ``'row'``: original single-row layout (default).
++            ``'main+stack'``: one large panel left, two smaller stacked right;
++            ``data[0]`` is the large panel, ``data[1]`` the top-right and
++            ``data[2]`` the bottom-right panel.
+ 
+         Dict keys for each panel:
+             'x', 'y', 'data', 'vmin', 'vmax',
+--- a/src/validation.py	2026-11-23 13:36:59.534382172 -0500
++++ b/src/validation.py	2026-12-13 17:11:21.606189188 -0500
+@@ -10,11 +10,11 @@
+     The idea is that adding parameters increases the likelihood, but also increases the complexity of
+     and thus leads to overfitting. 
+ 
+-    BIC = k * ln(n) - 2 * ln(hat{L})
+-    where \hat{L} is the max value of the likelihood function of model M. Here it is just 
+-    the conditional probability on validation set using the fitted GMM model after EM algorithm.
+-          n is the number of the data points in x / number of obs / number of samples
+-          k is the number of parameters in the model M
++    ``BIC = k * ln(n) - 2 * ln(Lhat)``, where ``Lhat`` is the max value of the
++    likelihood function of model M. Here it is just the conditional probability on
++    the validation set using the fitted GMM model after the EM algorithm.
++    ``n`` is the number of data points in x / number of obs / number of samples and
++    ``k`` is the number of parameters in the model M.
+     """
+     
+     
+--- a/src/iceThermalNumericalSolve.py	2026-07-28 11:27:55.712066151 -0400
++++ b/src/iceThermalNumericalSolve.py	2026-12-13 17:11:21.604491588 -0500
+@@ -266,10 +266,9 @@
+ 
+     def solve_advection(self, t, halfstep=False):
+         """
+-        Solve the advection step using upwind scheme
+-        note:
+-            domain top is [0], bottom is [-1]
+-            w > 0 means flow upward
++        Solve the advection step using upwind scheme.
++
++        Note: domain top is ``[0]``, bottom is ``[-1]``; ``w > 0`` means flow upward.
+         """
+         with warnings.catch_warnings():
+             warnings.filterwarnings("error", category=RuntimeWarning)
+--- a/src/OperatorRegression.py	2026-10-12 17:02:09.179228306 -0400
++++ b/src/OperatorRegression.py	2026-12-13 17:11:21.595410687 -0500
+@@ -5,7 +5,8 @@
+     """
+     Reduced-rank operator regression with ridge regularization.
+ 
+-    Solves:
++    Solves::
++
+         minimize_G ||Y - G @ X||_F^2 + lambda_ * ||G||_F^2
+         subject to rank(G) <= rank
+     

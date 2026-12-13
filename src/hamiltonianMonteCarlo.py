@@ -8,6 +8,7 @@ class HMCenergy(torch.autograd.Function):
 
     @staticmethod
     def forward(ctx, z_gp, z_gmm, posterior):
+        """Return the negative log posterior at ``(z_gp, z_gmm)`` as a scalar tensor."""
         ctx.save_for_backward(z_gp, z_gmm)
         ctx.posterior = posterior
 
@@ -31,6 +32,7 @@ class HMCenergy(torch.autograd.Function):
 
     @staticmethod
     def backward(ctx, grad_output):
+        """Return the gradient of the negative log posterior w.r.t. ``z_gp`` and ``z_gmm``."""
         z_gp, z_gmm = ctx.saved_tensors
         z_gp_np  = z_gp.detach().cpu().numpy()
         z_gmm_np = z_gmm.detach().cpu().numpy()

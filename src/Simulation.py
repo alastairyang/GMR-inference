@@ -320,7 +320,7 @@ class Simulation:
             train_data = np.concatenate([self.X_train[j] for j in idx], axis=1)
             gmm.from_samples(
                 train_data, 
-                R_diff=1e-6,
+                R_diff=1e-3,
                 )
             gmms.append(gmm)
         

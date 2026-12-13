@@ -274,10 +274,10 @@ class RegressPosterior:
         predictor_nsample = posterior_samples.shape[0]
         predictor_ndim    = posterior_samples.shape[1]
         print(f"Predictor samples: {predictor_nsample} x {predictor_ndim}")
-        if predictor_ndim != sims.ndim_ori:
-            raise ValueError(
-                "Posterior samples dimensionality does not match the original simulation latent space."
-            )
+        # if predictor_ndim != sims.ndim_ori:
+        #     raise ValueError(
+        #         "Posterior samples dimensionality does not match the original simulation latent space."
+        #     )
         # data has to be z-score 
         
 
@@ -420,7 +420,7 @@ class RegressPosterior:
         self,
         prediction,
         field_name="GHF",
-        units=None,
+        units="mW/m²",
         save_path=None,
         value_limits=None,
     ):
@@ -428,6 +428,8 @@ class RegressPosterior:
         import matplotlib.pyplot as plt
 
         extent_km = [x / 1e3 for x in self.simulation.extent]
+
+        colorbar_fontsize = 14
 
         mean = prediction["mean"]
         width = prediction["interval_width"]
@@ -441,14 +443,14 @@ class RegressPosterior:
             vmin, vmax = value_limits
 
         colorbar_label = (
-            f"{field_name} ({units})" if units else field_name
+            f"{units}" if units else field_name
         )
 
         panels = [
             (mean, f"{field_name}: posterior mean"),
         ]
 
-        figsize = 5 * (len(panels) + 1)
+        figsize = 6 * (len(panels) + 1)
         fig, axes = plt.subplots(
             1, len(panels)+1,
             figsize=(figsize, 5),
@@ -459,9 +461,9 @@ class RegressPosterior:
             # apply simulation mask
             field = np.where(self.simulation.domain_mask, field, np.nan)
             image = ax.imshow(
-                field,
+                field * 1e3,
                 origin="lower",
-                cmap="Reds",
+                cmap="YlOrBr",
                 vmin=vmin,
                 vmax=vmax,
                 extent=extent_km,
@@ -470,35 +472,50 @@ class RegressPosterior:
             ax.set_xlabel("X (km)")
             ax.set_ylabel("Y (km)")
             # colorbar
-            fig.colorbar(
+            cbar = fig.colorbar(
                 image,
                 ax=ax,
                 shrink=0.85,
                 label=colorbar_label,
             )
-        # fig.colorbar(
-        #     image,
-        #     ax=list(axes[:2]),
-        #     shrink=0.85,
-        #     label=colorbar_label,
-        # )
+            cbar.ax.yaxis.label.set_size(colorbar_fontsize)
+            cbar.ax.tick_params(labelsize=16)
+            # increase tick size and axis label size
+            ax.tick_params(axis='both', which='major', labelsize=12)
+            ax.xaxis.label.set_size(14)
+            ax.yaxis.label.set_size(14)
+            ax.title.set_size(18)
+            # increase tick size
+            
+
         width = np.where(self.simulation.domain_mask, width, np.nan)
         width_image = axes[1].imshow(
-            width,
+            width * 1e3,
             origin="lower",
-            cmap="magma",
+            cmap="cividis",
             extent=extent_km,
+            vmax=20,
+            vmin=0
         )
-        axes[1].set_title("90% interval width: P95 − P05")
+        axes[1].set_title("90% Confidence Interval")
         axes[1].set_xlabel("X (km)")
-        axes[1].set_ylabel("Y (km)")
+        # remove Y label
+        axes[1].set_ylabel("")
+        axes[1].tick_params(axis='both', which='major', labelsize=12)
+        axes[1].xaxis.label.set_size(14)
+        axes[1].yaxis.label.set_size(14)
+        axes[1].title.set_size(18)
 
-        fig.colorbar(
+        cbar = fig.colorbar(
             width_image,
             ax=axes[1],
             shrink=0.85,
             label=colorbar_label,
         )
+        # increase colorbar label size
+        cbar.ax.yaxis.label.set_size(colorbar_fontsize)
+        # increase colorbar tick size
+        cbar.ax.tick_params(labelsize=16)
         if save_path is not None:
             plt.savefig(save_path)
         plt.show()

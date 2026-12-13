@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "idea": "Talalay et al. [c18] compiled deep-borehole temperature profiles from Byrd and WAIS Divide, which reached or nearly reached a bed close to melting. Does your posterior Tb sit at pressure melting at WAIS Divide, within its own posterior std, as an independent check on the radar-driven inference?",
+  "headline": "It can't be tested at the borehole: WAIS Divide falls just outside your valid mask. The nearest posterior pixels (30 to 50 km away) are 3 to 12 K below melting, which fits your frozen-base label.",
+  "verdict": "inconclusive",
+  "notable": false,
+  "engine": "claude",
+  "started_at": "2026-12-13T21:10:54+00:00",
+  "finished_at": "2026-12-13T21:13:25+00:00",
+  "source": "tuva-daemon",
+  "findings": [
+    "WAIS Divide maps to a NaN pixel at the domain's east edge, and no valid posterior pixel lies within 30 km of it.",
+    "The 67 pixels within 50 km average 8.3 K below melting (minimum 3.0 K) with mean posterior std 0.78 K, and none is within 1 K of melting.",
+    "Byrd borehole lies east of the domain's -998 km edge, so it gives no check. Domain-wide, 36.8% of valid pixels are within 1 K of melting."
+  ],
+  "papers": [
+    {
+      "citation": "Talalay et al. 2020",
+      "title": "TC - Geothermal heat flux from measured temperature profiles in deep ice boreholes in Antarctica",
+      "url": "https://tc.copernicus.org/articles/14/4021/2020/"
+    }
+  ],
+  "onboarding": true,
+  "question": "Does your posterior basal temperature match the WAIS Divide borehole?",
+  "story": "Your posterior basal temperature map covers the Amundsen Sea sector, and your plots mark WAIS Divide as a frozen-base check, so I tested the posterior against it. I sampled your rasters around the borehole and found it falls just outside the valid mask, so only nearby pixels could be compared.",
+  "why": "Your posterior Tb map has not yet been checked against the direct basal temperature evidence in its domain.",
+  "step": "Sample posterior_mean_Tb, posterior_std_Tb and pressure_melting_point rasters at and around the WAIS Divide coordinates.",
+  "steps": [
+    "Loaded the posterior mean Tb, posterior std and pressure-melting rasters (256x256, EPSG:3031).",
+    "Placed the WAIS Divide coordinate on the grid using the GeoTIFF transform.",
+    "Computed degrees below melting and the posterior std within 15, 30 and 50 km of the borehole.",
+    "Mapped degrees below melting with WAIS Divide marked to confirm where it sits relative to the mask."
+  ],
+  "run_id": "a35cf4ae-b50b-4ed6-b47c-a88aec49c8b9",
+  "read_existing": false,
+  "script": "script.md"
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>iceThermalNumericalSolve &#8212; Pi-BASS 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=3b47c8d5" />
+    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Simulation, model comparisons and regression" href="../group6.html" />
+    <link rel="prev" title="Thermal solver" href="../group5.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Pi-BASS</a></h1>
+
+
+
+<p class="blurb">Basal thermal state inference for ice sheets</p>
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../petermann.html">Petermann Glacier drainage basin demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Synthetic quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../input_contract.html">Input data and grid conventions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../group0.html">Core inference path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group1.html">Physics and observation operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group2.html">Probability and validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group3.html">Sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group4.html">Utilities and plotting</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../group5.html">Thermal solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group6.html">Simulation, model comparisons and regression</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">API reference</a><ul>
+  <li><a href="../group5.html">Thermal solver</a><ul>
+      <li>Previous: <a href="../group5.html" title="previous chapter">Thermal solver</a></li>
+      <li>Next: <a href="../group6.html" title="next chapter">Simulation, model comparisons and regression</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-iceThermalNumericalSolve">
+<span id="icethermalnumericalsolve"></span><h1>iceThermalNumericalSolve<a class="headerlink" href="#module-iceThermalNumericalSolve" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="iceThermalNumericalSolve.ice_thermal_numeric">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">iceThermalNumericalSolve.</span></span><span class="sig-name descname"><span class="pre">ice_thermal_numeric</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">T_init</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">final_year</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">intSave</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">L</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">splitting</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'AD'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">273.15</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iceThermalNumericalSolve.ice_thermal_numeric" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Author: Donglai Yang
+Email: <a class="reference external" href="mailto:dyang379&#37;&#52;&#48;gatech&#46;edu">dyang379<span>&#64;</span>gatech<span>&#46;</span>edu</a></p>
+<p>This class implement a 1D numerical solver for time dependent heat transfer (advection-diffusion with source)
+within an ice column
+We use operator splitting method to solve the advection diffusion equation
+- Advection: upwind scheme
+- Diffusion: Crank-Nicolson scheme</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="iceThermalNumericalSolve.ice_thermal_numeric.model_restart">
+<span class="sig-name descname"><span class="pre">model_restart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">T</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">final_year</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">intSave</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">splitting</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tpmp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iceThermalNumericalSolve.ice_thermal_numeric.model_restart" title="Link to this definition">¶</a></dt>
+<dd><p>Restart the model after steady state solve</p>
+<p>Optional: change grid resolution, time step, and final time</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iceThermalNumericalSolve.ice_thermal_numeric.apply_surface_bc">
+<span class="sig-name descname"><span class="pre">apply_surface_bc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Tbc_sfc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iceThermalNumericalSolve.ice_thermal_numeric.apply_surface_bc" title="Link to this definition">¶</a></dt>
+<dd><p>Apply time-dependent boundary condition at the surface
+Tbc_sfc: array of surface temperature boundary condition (K)
+t: array of time points corresponding to Tbc_sfc (s)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iceThermalNumericalSolve.ice_thermal_numeric.apply_base_bc">
+<span class="sig-name descname"><span class="pre">apply_base_bc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Tbc_base</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iceThermalNumericalSolve.ice_thermal_numeric.apply_base_bc" title="Link to this definition">¶</a></dt>
+<dd><p>Apply time-dependent boundary condition at the base
+Tbc_base: array of basal heat flux condition (W/m^2); note, not the gradient!
+t: array of time points corresponding to Tbc_base (s)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iceThermalNumericalSolve.ice_thermal_numeric.load_advection">
+<span class="sig-name descname"><span class="pre">load_advection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iceThermalNumericalSolve.ice_thermal_numeric.load_advection" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iceThermalNumericalSolve.ice_thermal_numeric.solve_advection">
+<span class="sig-name descname"><span class="pre">solve_advection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">halfstep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iceThermalNumericalSolve.ice_thermal_numeric.solve_advection" title="Link to this definition">¶</a></dt>
+<dd><p>Solve the advection step using upwind scheme.</p>
+<p>Note: domain top is <code class="docutils literal notranslate"><span class="pre">[0]</span></code>, bottom is <code class="docutils literal notranslate"><span class="pre">[-1]</span></code>; <code class="docutils literal notranslate"><span class="pre">w</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> means flow upward.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iceThermalNumericalSolve.ice_thermal_numeric.solve_diffusion">
+<span class="sig-name descname"><span class="pre">solve_diffusion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">halfstep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iceThermalNumericalSolve.ice_thermal_numeric.solve_diffusion" title="Link to this definition">¶</a></dt>
+<dd><p>Solve the diffusion step with Crank-Nicolson scheme
+Internal source is added here</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iceThermalNumericalSolve.ice_thermal_numeric.load_source_term">
+<span class="sig-name descname"><span class="pre">load_source_term</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iceThermalNumericalSolve.ice_thermal_numeric.load_source_term" title="Link to this definition">¶</a></dt>
+<dd><p>Load internal heat source term
+Q: array of internal heat source (W/m^3)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iceThermalNumericalSolve.ice_thermal_numeric.solve_steady_state">
+<span class="sig-name descname"><span class="pre">solve_steady_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iceThermalNumericalSolve.ice_thermal_numeric.solve_steady_state" title="Link to this definition">¶</a></dt>
+<dd><p>Transient solve until steady state</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iceThermalNumericalSolve.ice_thermal_numeric.solve_transient">
+<span class="sig-name descname"><span class="pre">solve_transient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iceThermalNumericalSolve.ice_thermal_numeric.solve_transient" title="Link to this definition">¶</a></dt>
+<dd><p>Solve the advection-diffusion equation with Strang splitting</p>
+<p>Here we consider half stepping for diffusion, and full stepping for advection
+then another half stepping for diffusion</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iceThermalNumericalSolve.ice_thermal_numeric.get_flux">
+<span class="sig-name descname"><span class="pre">get_flux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iceThermalNumericalSolve.ice_thermal_numeric.get_flux" title="Link to this definition">¶</a></dt>
+<dd><p>get heat flux
+optional: depth and timeslices</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iceThermalNumericalSolve.ice_thermal_numeric.plot_results">
+<span class="sig-name descname"><span class="pre">plot_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iceThermalNumericalSolve.ice_thermal_numeric.plot_results" title="Link to this definition">¶</a></dt>
+<dd><p>Plot temperature profiles at specified time indices
+time_indices: list of time indices to plot</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iceThermalNumericalSolve.ice_thermal_numeric.plot_T_change">
+<span class="sig-name descname"><span class="pre">plot_T_change</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#iceThermalNumericalSolve.ice_thermal_numeric.plot_T_change" title="Link to this definition">¶</a></dt>
+<dd><p>Plot two subplots:
+1. Initial temperature profile
+2. Temperature profiles at later time - Initial temperature profile</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Donglai Yang.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../../_sources/api/generated/iceThermalNumericalSolve.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
